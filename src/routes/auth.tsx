@@ -1,0 +1,240 @@
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { z } from "zod";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { toast } from "sonner";
+import { Eye, EyeOff, Loader2 } from "lucide-react";
+
+const searchSchema = z.object({ redirect: z.string().optional() });
+
+export const Route = createFileRoute("/auth")({
+  validateSearch: searchSchema,
+  head: () => ({
+    meta: [
+      { title: "Sign in — Subha Om Enterprises" },
+      { name: "description", content: "Sign in or create your wholesale account with Subha Om Enterprises." },
+    ],
+  }),
+  component: AuthPage,
+});
+
+function AuthPage() {
+  const navigate = useNavigate();
+  const { redirect } = Route.useSearch();
+  const [tab, setTab] = useState("signin");
+  const [busy, setBusy] = useState(false);
+
+  const [showPw, setShowPw] = useState(false);
+
+  // sign in
+  const [siEmail, setSiEmail] = useState("");
+  const [siPw, setSiPw] = useState("");
+
+  // sign up
+  const [suName, setSuName] = useState("");
+  const [suPhone, setSuPhone] = useState("");
+  const [suEmail, setSuEmail] = useState("");
+  const [suPw, setSuPw] = useState("");
+
+  // forgot
+  const [fpEmail, setFpEmail] = useState("");
+
+  // reset (from recovery link)
+  const [recovery, setRecovery] = useState(false);
+  const [newPw, setNewPw] = useState("");
+
+  useEffect(() => {
+    // Detect password recovery link
+    const hash = typeof window !== "undefined" ? window.location.hash : "";
+    if (hash.includes("type=recovery")) {
+      setRecovery(true);
+      setTab("reset");
+    }
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (session?.user && !hash.includes("type=recovery")) {
+        navigate({ to: redirect ?? "/" });
+      }
+    });
+  }, [navigate, redirect]);
+
+  async function signIn(e: React.FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    const { error } = await supabase.auth.signInWithPassword({ email: siEmail, password: siPw });
+    setBusy(false);
+    if (error) return toast.error(error.message);
+    toast.success("Signed in");
+    navigate({ to: redirect ?? "/" });
+  }
+
+  async function signUp(e: React.FormEvent) {
+    e.preventDefault();
+    if (suPw.length < 6) return toast.error("Password must be at least 6 characters");
+    setBusy(true);
+    const { error } = await supabase.auth.signUp({
+      email: suEmail,
+      password: suPw,
+      options: {
+        emailRedirectTo: window.location.origin,
+        data: { full_name: suName, phone: suPhone },
+      },
+    });
+    setBusy(false);
+    if (error) return toast.error(error.message);
+    toast.success("Account created. Check your email to verify, then sign in.");
+    setTab("signin");
+    setSiEmail(suEmail);
+  }
+
+  async function forgot(e: React.FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    const { error } = await supabase.auth.resetPasswordForEmail(fpEmail, {
+      redirectTo: window.location.origin + "/auth",
+    });
+    setBusy(false);
+    if (error) return toast.error(error.message);
+    toast.success("Password reset email sent");
+  }
+
+  async function resetPw(e: React.FormEvent) {
+    e.preventDefault();
+    if (newPw.length < 6) return toast.error("Password must be at least 6 characters");
+    setBusy(true);
+    const { error } = await supabase.auth.updateUser({ password: newPw });
+    setBusy(false);
+    if (error) return toast.error(error.message);
+    toast.success("Password updated. You're signed in.");
+    navigate({ to: "/" });
+  }
+
+  return (
+    <div className="min-h-screen grid lg:grid-cols-2 bg-background">
+      <div className="hidden lg:flex flex-col justify-between p-12 bg-gradient-to-br from-primary/95 to-primary text-primary-foreground">
+        <div className="flex items-center gap-2">
+          <div className="grid size-10 place-items-center rounded-xl bg-white/15 backdrop-blur font-bold">SO</div>
+          <div>
+            <div className="font-bold">Subha Om Enterprises</div>
+            <div className="text-xs opacity-80 uppercase tracking-widest">Wholesale Kirana</div>
+          </div>
+        </div>
+        <div>
+          <h1 className="text-4xl font-bold leading-tight max-w-md">
+            Nepal's wholesale kirana ordering, made simple.
+          </h1>
+          <p className="mt-4 max-w-md text-white/85">
+            Browse rice, oils, spices, snacks and household essentials at wholesale prices. Place orders
+            online and confirm instantly on WhatsApp.
+          </p>
+        </div>
+        <div className="text-xs opacity-75">
+          © {new Date().getFullYear()} Subha Om Enterprises. Nepal.
+        </div>
+      </div>
+
+      <div className="flex items-center justify-center p-6 sm:p-10">
+        <Card className="w-full max-w-md shadow-lg">
+          <CardHeader>
+            <CardTitle>Welcome</CardTitle>
+            <CardDescription>Sign in or create a wholesale account</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Tabs value={tab} onValueChange={setTab}>
+              <TabsList className="grid grid-cols-3 w-full">
+                <TabsTrigger value="signin">Sign in</TabsTrigger>
+                <TabsTrigger value="signup">Sign up</TabsTrigger>
+                <TabsTrigger value="forgot">Forgot</TabsTrigger>
+              </TabsList>
+
+              <TabsContent value="signin">
+                <form onSubmit={signIn} className="space-y-4 pt-4">
+                  <div className="space-y-1.5">
+                    <Label htmlFor="si-email">Email</Label>
+                    <Input id="si-email" type="email" required value={siEmail} onChange={(e) => setSiEmail(e.target.value)} />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label htmlFor="si-pw">Password</Label>
+                    <div className="relative">
+                      <Input id="si-pw" type={showPw ? "text" : "password"} required value={siPw} onChange={(e) => setSiPw(e.target.value)} />
+                      <button type="button" onClick={() => setShowPw((s) => !s)} className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground">
+                        {showPw ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                      </button>
+                    </div>
+                  </div>
+                  <Button className="w-full" disabled={busy}>
+                    {busy && <Loader2 className="mr-2 size-4 animate-spin" />} Sign in
+                  </Button>
+                </form>
+              </TabsContent>
+
+              <TabsContent value="signup">
+                <form onSubmit={signUp} className="space-y-4 pt-4">
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="space-y-1.5">
+                      <Label>Full name</Label>
+                      <Input required value={suName} onChange={(e) => setSuName(e.target.value)} />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label>Phone</Label>
+                      <Input required value={suPhone} onChange={(e) => setSuPhone(e.target.value)} />
+                    </div>
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label>Email</Label>
+                    <Input type="email" required value={suEmail} onChange={(e) => setSuEmail(e.target.value)} />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label>Password</Label>
+                    <div className="relative">
+                      <Input type={showPw ? "text" : "password"} required minLength={6} value={suPw} onChange={(e) => setSuPw(e.target.value)} />
+                      <button type="button" onClick={() => setShowPw((s) => !s)} className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground">
+                        {showPw ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                      </button>
+                    </div>
+                  </div>
+                  <Button className="w-full" disabled={busy}>
+                    {busy && <Loader2 className="mr-2 size-4 animate-spin" />} Create account
+                  </Button>
+                </form>
+              </TabsContent>
+
+              <TabsContent value="forgot">
+                {recovery ? (
+                  <form onSubmit={resetPw} className="space-y-4 pt-4">
+                    <div className="space-y-1.5">
+                      <Label>New password</Label>
+                      <div className="relative">
+                        <Input type={showPw ? "text" : "password"} required minLength={6} value={newPw} onChange={(e) => setNewPw(e.target.value)} />
+                        <button type="button" onClick={() => setShowPw((s) => !s)} className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground">
+                          {showPw ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                        </button>
+                      </div>
+                    </div>
+                    <Button className="w-full" disabled={busy}>
+                      {busy && <Loader2 className="mr-2 size-4 animate-spin" />} Update password
+                    </Button>
+                  </form>
+                ) : (
+                  <form onSubmit={forgot} className="space-y-4 pt-4">
+                    <div className="space-y-1.5">
+                      <Label>Email</Label>
+                      <Input type="email" required value={fpEmail} onChange={(e) => setFpEmail(e.target.value)} />
+                    </div>
+                    <Button className="w-full" disabled={busy}>
+                      {busy && <Loader2 className="mr-2 size-4 animate-spin" />} Send reset link
+                    </Button>
+                  </form>
+                )}
+              </TabsContent>
+            </Tabs>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+}
