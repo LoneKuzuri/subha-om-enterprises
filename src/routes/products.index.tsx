@@ -16,7 +16,7 @@ const searchSchema = z.object({
   brand: z.string().optional(),
 });
 
-export const Route = createFileRoute("/products")({
+export const Route = createFileRoute("/products/")({
   validateSearch: searchSchema,
   head: () => ({
     meta: [
@@ -65,7 +65,7 @@ function ProductsPage() {
   });
 
   function updateSearch(patch: Partial<z.infer<typeof searchSchema>>) {
-    navigate({ search: (prev) => ({ ...prev, ...patch }) });
+    navigate({ search: (prev: z.infer<typeof searchSchema>) => ({ ...prev, ...patch }) });
   }
 
   return (
