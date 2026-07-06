@@ -67,16 +67,11 @@ export function ProductForm({ initial, onSaved }: { initial?: Partial<Product>; 
   }
 
   async function uploadImage(file: File) {
-    const path = `products/${Date.now()}-${file.name}`;
-    const { error } = await supabase.storage.from("public-assets").upload(path, file);
-    if (error) {
-      // try to create bucket flag; fallback: use base64 URL isn't ideal; instead just paste URL
-      toast.error("Image upload failed. Paste an image URL instead.");
-      return;
-    }
-    const { data: pub } = supabase.storage.from("public-assets").getPublicUrl(path);
-    upd("image_url", pub.publicUrl);
-    toast.success("Image uploaded");
+    // Storage bucket not available; convert to data URL for preview / paste URL instead.
+    const reader = new FileReader();
+    reader.onload = () => upd("image_url", String(reader.result));
+    reader.readAsDataURL(file);
+    toast.message("Using local preview. For production, paste an image URL.");
   }
 
   return (
