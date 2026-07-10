@@ -76,18 +76,18 @@ function AdminOrderDetail() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between flex-wrap gap-3">
-        <div>
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div className="min-w-0">
           <Link to="/admin/orders" className="text-sm text-muted-foreground hover:text-foreground inline-flex items-center gap-1">
             <ArrowLeft className="size-4" /> Back
           </Link>
-          <h1 className="text-2xl font-bold mt-1">{order.order_no}</h1>
+          <h1 className="text-2xl font-bold mt-1 truncate">{order.order_no}</h1>
           <div className="text-sm text-muted-foreground">{new Date(order.created_at).toLocaleString()}</div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Badge className={statusColor(order.status)}>{statusLabel(order.status)}</Badge>
           <Select value={order.status} onValueChange={updateStatus}>
-            <SelectTrigger className="w-48"><SelectValue /></SelectTrigger>
+            <SelectTrigger className="w-full sm:w-48"><SelectValue /></SelectTrigger>
             <SelectContent>
               {ORDER_STATUSES.map((s) => <SelectItem key={s} value={s}>{statusLabel(s)}</SelectItem>)}
             </SelectContent>
@@ -100,7 +100,7 @@ function AdminOrderDetail() {
       <div className="grid md:grid-cols-2 gap-4">
         <Card className="p-5">
           <div className="font-semibold mb-2">Customer</div>
-          <div className="text-sm space-y-1">
+          <div className="text-sm space-y-1 break-words">
             <div>{order.name}</div>
             <div className="text-muted-foreground">{order.phone}</div>
             <div className="text-muted-foreground">{order.address}</div>
@@ -123,11 +123,11 @@ function AdminOrderDetail() {
         <div className="px-5 py-3 font-semibold border-b">Items</div>
         <div className="divide-y">
           {items.map((i) => (
-            <div key={i.id} className="px-5 py-3 grid grid-cols-12 items-center text-sm gap-2">
-              <div className="col-span-6"><div className="font-medium">{i.name_snapshot}</div><div className="text-xs text-muted-foreground">{i.sku_snapshot}</div></div>
-              <div className="col-span-2 text-center">{i.qty}</div>
-              <div className="col-span-2 text-right">{nprLabel(i.price)}</div>
-              <div className="col-span-2 text-right font-semibold">{nprLabel(i.line_total)}</div>
+            <div key={i.id} className="px-4 sm:px-5 py-3 grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-12 items-center text-sm gap-2">
+              <div className="sm:col-span-6 min-w-0"><div className="font-medium truncate">{i.name_snapshot}</div><div className="text-xs text-muted-foreground truncate">{i.sku_snapshot}</div></div>
+              <div className="sm:col-span-2 text-right sm:text-center font-semibold sm:font-normal">× {i.qty}</div>
+              <div className="hidden sm:block sm:col-span-2 text-right">{nprLabel(i.price)}</div>
+              <div className="col-span-2 sm:col-span-2 text-right font-semibold">{nprLabel(i.line_total)}</div>
             </div>
           ))}
         </div>
