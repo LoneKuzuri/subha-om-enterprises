@@ -54,6 +54,13 @@ export function SiteHeader() {
           >
             Products
           </Link>
+          <Link
+            to="/contact"
+            className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground rounded-md"
+            activeProps={{ className: "text-foreground" }}
+          >
+            Contact
+          </Link>
           {user && (
             <Link
               to="/orders"
