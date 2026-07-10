@@ -33,16 +33,29 @@ function AdminLayout() {
       <div className="min-h-screen flex w-full bg-muted/30">
         <AdminSidebar />
         <div className="flex-1 flex flex-col min-w-0">
-          <header className="h-14 flex items-center gap-2 border-b bg-background px-4 shrink-0">
+          <header className="h-14 flex items-center gap-2 border-b bg-background px-3 sm:px-4 shrink-0 min-w-0">
             <SidebarTrigger />
-            <div className="ml-auto flex items-center gap-2">
-              <span className="text-xs text-muted-foreground hidden sm:inline">{email}</span>
-              <Button variant="ghost" size="icon" onClick={toggle}>
+            <div className="ml-auto flex items-center gap-1 sm:gap-2 min-w-0">
+              <span className="text-xs text-muted-foreground hidden md:inline max-w-[220px] truncate">{email}</span>
+              <Button variant="ghost" size="icon" onClick={toggle} aria-label="Toggle theme">
                 {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
               </Button>
               <Button
                 variant="outline"
+                size="icon"
+                className="sm:hidden"
+                aria-label="Sign out"
+                onClick={async () => {
+                  await supabase.auth.signOut();
+                  navigate({ to: "/" });
+                }}
+              >
+                <LogOut className="size-4" />
+              </Button>
+              <Button
+                variant="outline"
                 size="sm"
+                className="hidden sm:inline-flex"
                 onClick={async () => {
                   await supabase.auth.signOut();
                   navigate({ to: "/" });
