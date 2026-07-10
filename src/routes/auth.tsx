@@ -48,6 +48,13 @@ function AuthPage() {
   const [recovery, setRecovery] = useState(false);
   const [newPw, setNewPw] = useState("");
 
+  async function redirectAfterAuth(userId: string) {
+    if (redirect) return navigate({ to: redirect });
+    const { data } = await supabase.from("user_roles").select("role").eq("user_id", userId);
+    const isAdmin = ((data ?? []) as { role: string }[]).some((r) => r.role === "admin");
+    navigate({ to: isAdmin ? "/admin" : "/" });
+  }
+
   useEffect(() => {
     // Detect password recovery link
     const hash = typeof window !== "undefined" ? window.location.hash : "";
@@ -57,19 +64,20 @@ function AuthPage() {
     }
     supabase.auth.getSession().then(({ data: { session } }) => {
       if (session?.user && !hash.includes("type=recovery")) {
-        navigate({ to: redirect ?? "/" });
+        redirectAfterAuth(session.user.id);
       }
     });
-  }, [navigate, redirect]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   async function signIn(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true);
-    const { error } = await supabase.auth.signInWithPassword({ email: siEmail, password: siPw });
+    const { data, error } = await supabase.auth.signInWithPassword({ email: siEmail, password: siPw });
     setBusy(false);
     if (error) return toast.error(error.message);
     toast.success("Signed in");
-    navigate({ to: redirect ?? "/" });
+    if (data.user) await redirectAfterAuth(data.user.id);
   }
 
   async function signUp(e: React.FormEvent) {

@@ -44,13 +44,13 @@ export function ProductCard({ p }: { p: Product }) {
 
   return (
     <div className="group rounded-2xl border bg-card overflow-hidden hover:shadow-lg hover:border-primary/30 transition-all flex flex-col">
-      <Link to="/products/$sku" params={{ sku: p.sku }} className="block relative aspect-square bg-muted overflow-hidden">
+      <Link to="/products/$sku" params={{ sku: p.sku }} className="block relative aspect-square bg-muted/40 overflow-hidden">
         {p.image_url ? (
           <img
             src={p.image_url}
             alt={p.name}
             loading="lazy"
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+            className="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform"
           />
         ) : (
           <div className="w-full h-full grid place-items-center text-muted-foreground">

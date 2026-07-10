@@ -83,9 +83,9 @@ function ProductDetail() {
           <ArrowLeft className="size-4" /> Back to products
         </Link>
         <div className="grid md:grid-cols-2 gap-8">
-          <div className="aspect-square rounded-2xl overflow-hidden border bg-muted">
+          <div className="aspect-square rounded-2xl overflow-hidden border bg-muted/40 p-4">
             {product.image_url ? (
-              <img src={product.image_url} alt={product.name} className="w-full h-full object-cover" />
+              <img src={product.image_url} alt={product.name} className="w-full h-full object-contain" />
             ) : (
               <div className="w-full h-full grid place-items-center text-muted-foreground">
                 <Package className="size-16" />

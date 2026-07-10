@@ -54,6 +54,13 @@ export function SiteHeader() {
           >
             Products
           </Link>
+          <Link
+            to="/contact"
+            className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground rounded-md"
+            activeProps={{ className: "text-foreground" }}
+          >
+            Contact
+          </Link>
           {user && (
             <Link
               to="/orders"
@@ -138,6 +145,7 @@ export function SiteHeader() {
               <nav className="mt-6 flex flex-col gap-1">
                 <Link to="/" className="px-3 py-2 rounded-md hover:bg-muted text-sm font-medium">Home</Link>
                 <Link to="/products" className="px-3 py-2 rounded-md hover:bg-muted text-sm font-medium">Products</Link>
+                <Link to="/contact" className="px-3 py-2 rounded-md hover:bg-muted text-sm font-medium">Contact</Link>
                 <Link to="/cart" className="px-3 py-2 rounded-md hover:bg-muted text-sm font-medium">Cart {count > 0 && <Badge className="ml-1">{count}</Badge>}</Link>
                 {user && <Link to="/orders" className="px-3 py-2 rounded-md hover:bg-muted text-sm font-medium">My Orders</Link>}
                 {user && <Link to="/profile" className="px-3 py-2 rounded-md hover:bg-muted text-sm font-medium">Profile</Link>}
