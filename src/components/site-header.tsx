@@ -7,6 +7,7 @@ import { useCart } from "@/lib/cart";
 import { useTheme } from "@/lib/use-theme";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -124,9 +125,27 @@ export function SiteHeader() {
             </Link>
           )}
 
-          <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setOpen((o) => !o)}>
-            <Menu className="size-4" />
-          </Button>
+          <Sheet>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="icon" className="md:hidden">
+                <Menu className="size-4" />
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right" className="w-72">
+              <SheetHeader>
+                <SheetTitle>Menu</SheetTitle>
+              </SheetHeader>
+              <nav className="mt-6 flex flex-col gap-1">
+                <Link to="/" className="px-3 py-2 rounded-md hover:bg-muted text-sm font-medium">Home</Link>
+                <Link to="/products" className="px-3 py-2 rounded-md hover:bg-muted text-sm font-medium">Products</Link>
+                <Link to="/cart" className="px-3 py-2 rounded-md hover:bg-muted text-sm font-medium">Cart {count > 0 && <Badge className="ml-1">{count}</Badge>}</Link>
+                {user && <Link to="/orders" className="px-3 py-2 rounded-md hover:bg-muted text-sm font-medium">My Orders</Link>}
+                {user && <Link to="/profile" className="px-3 py-2 rounded-md hover:bg-muted text-sm font-medium">Profile</Link>}
+                {isAdmin && <Link to="/admin" className="px-3 py-2 rounded-md hover:bg-muted text-sm font-medium">Admin Dashboard</Link>}
+                {!user && <Link to="/auth" className="px-3 py-2 rounded-md hover:bg-muted text-sm font-medium">Sign in</Link>}
+              </nav>
+            </SheetContent>
+          </Sheet>
         </div>
       </div>
     </header>

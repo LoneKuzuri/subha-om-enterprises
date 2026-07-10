@@ -49,40 +49,78 @@ function AdminProducts() {
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
         <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name..." className="pl-9 max-w-md" />
       </div>
-      <Card className="overflow-hidden">
-        <div className="grid grid-cols-12 px-4 py-2 text-xs text-muted-foreground border-b bg-muted/30 gap-2">
-          <div className="col-span-5">Product</div>
-          <div className="col-span-2">Category</div>
-          <div className="col-span-1 text-right">Stock</div>
-          <div className="col-span-2 text-right">Price</div>
-          <div className="col-span-2 text-right">Actions</div>
-        </div>
-        <div className="divide-y">
-          {(data ?? []).map((p) => (
-            <div key={p.id} className="grid grid-cols-12 px-4 py-3 items-center gap-2 text-sm">
-              <div className="col-span-5 flex items-center gap-3 min-w-0">
-                <div className="size-10 rounded-lg bg-muted overflow-hidden shrink-0">
-                  {p.image_url ? <img src={p.image_url} alt={p.name} className="w-full h-full object-cover" /> : <div className="w-full h-full grid place-items-center text-muted-foreground"><Package className="size-4" /></div>}
-                </div>
-                <div className="min-w-0">
-                  <div className="font-medium truncate">{p.name}</div>
-                  <div className="text-xs text-muted-foreground">{p.sku} · {p.brand?.name ?? "—"}</div>
-                </div>
-                {!p.active && <Badge variant="secondary" className="ml-2">Inactive</Badge>}
-              </div>
-              <div className="col-span-2 text-xs truncate">{p.category?.name ?? "—"}</div>
-              <div className={`col-span-1 text-right ${p.stock <= 10 ? "text-warning font-semibold" : ""}`}>{p.stock}</div>
-              <div className="col-span-2 text-right font-semibold">{nprLabel(p.wholesale_price)}</div>
-              <div className="col-span-2 flex justify-end gap-1">
-                <Button variant="ghost" size="sm" onClick={() => toggleActive(p.id, p.active)}>{p.active ? "Disable" : "Enable"}</Button>
-                <Link to="/admin/products/$id" params={{ id: p.id }}><Button variant="ghost" size="icon"><Pencil className="size-4" /></Button></Link>
-                <Button variant="ghost" size="icon" onClick={() => del(p.id)}><Trash2 className="size-4 text-destructive" /></Button>
-              </div>
+      {/* Desktop table */}
+      <Card className="overflow-hidden hidden md:block">
+        <div className="overflow-x-auto">
+          <div className="min-w-[720px]">
+            <div className="grid grid-cols-12 px-4 py-2 text-xs text-muted-foreground border-b bg-muted/30 gap-2">
+              <div className="col-span-5">Product</div>
+              <div className="col-span-2">Category</div>
+              <div className="col-span-1 text-right">Stock</div>
+              <div className="col-span-2 text-right">Price</div>
+              <div className="col-span-2 text-right">Actions</div>
             </div>
-          ))}
-          {(data ?? []).length === 0 && <div className="p-8 text-center text-sm text-muted-foreground">No products.</div>}
+            <div className="divide-y">
+              {(data ?? []).map((p) => (
+                <div key={p.id} className="grid grid-cols-12 px-4 py-3 items-center gap-2 text-sm">
+                  <div className="col-span-5 flex items-center gap-3 min-w-0">
+                    <div className="size-10 rounded-lg bg-muted overflow-hidden shrink-0">
+                      {p.image_url ? <img src={p.image_url} alt={p.name} className="w-full h-full object-cover" /> : <div className="w-full h-full grid place-items-center text-muted-foreground"><Package className="size-4" /></div>}
+                    </div>
+                    <div className="min-w-0">
+                      <div className="font-medium truncate">{p.name}</div>
+                      <div className="text-xs text-muted-foreground">{p.sku} · {p.brand?.name ?? "—"}</div>
+                    </div>
+                    {!p.active && <Badge variant="secondary" className="ml-2">Inactive</Badge>}
+                  </div>
+                  <div className="col-span-2 text-xs truncate">{p.category?.name ?? "—"}</div>
+                  <div className={`col-span-1 text-right ${p.stock <= 10 ? "text-warning font-semibold" : ""}`}>{p.stock}</div>
+                  <div className="col-span-2 text-right font-semibold">{nprLabel(p.wholesale_price)}</div>
+                  <div className="col-span-2 flex justify-end gap-1">
+                    <Button variant="ghost" size="sm" onClick={() => toggleActive(p.id, p.active)}>{p.active ? "Disable" : "Enable"}</Button>
+                    <Link to="/admin/products/$id" params={{ id: p.id }}><Button variant="ghost" size="icon"><Pencil className="size-4" /></Button></Link>
+                    <Button variant="ghost" size="icon" onClick={() => del(p.id)}><Trash2 className="size-4 text-destructive" /></Button>
+                  </div>
+                </div>
+              ))}
+              {(data ?? []).length === 0 && <div className="p-8 text-center text-sm text-muted-foreground">No products.</div>}
+            </div>
+          </div>
         </div>
       </Card>
+
+      {/* Mobile card list */}
+      <div className="md:hidden space-y-3">
+        {(data ?? []).map((p) => (
+          <Card key={p.id} className="p-3">
+            <div className="flex gap-3">
+              <div className="size-14 rounded-lg bg-muted overflow-hidden shrink-0">
+                {p.image_url ? <img src={p.image_url} alt={p.name} className="w-full h-full object-cover" /> : <div className="w-full h-full grid place-items-center text-muted-foreground"><Package className="size-4" /></div>}
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="font-medium truncate">{p.name}</div>
+                    <div className="text-xs text-muted-foreground truncate">{p.sku} · {p.brand?.name ?? "—"}</div>
+                  </div>
+                  {!p.active && <Badge variant="secondary" className="shrink-0">Off</Badge>}
+                </div>
+                <div className="mt-2 flex items-center justify-between text-xs">
+                  <span className="text-muted-foreground">{p.category?.name ?? "—"}</span>
+                  <span className={p.stock <= 10 ? "text-warning font-semibold" : ""}>Stock: {p.stock}</span>
+                  <span className="font-semibold">{nprLabel(p.wholesale_price)}</span>
+                </div>
+              </div>
+            </div>
+            <div className="mt-3 flex justify-end gap-1 border-t pt-2">
+              <Button variant="ghost" size="sm" onClick={() => toggleActive(p.id, p.active)}>{p.active ? "Disable" : "Enable"}</Button>
+              <Link to="/admin/products/$id" params={{ id: p.id }}><Button variant="ghost" size="icon"><Pencil className="size-4" /></Button></Link>
+              <Button variant="ghost" size="icon" onClick={() => del(p.id)}><Trash2 className="size-4 text-destructive" /></Button>
+            </div>
+          </Card>
+        ))}
+        {(data ?? []).length === 0 && <div className="p-8 text-center text-sm text-muted-foreground">No products.</div>}
+      </div>
     </div>
   );
 }

@@ -54,27 +54,55 @@ function AdminOrders() {
         </Select>
       </div>
 
-      <Card className="overflow-hidden">
-        <div className="grid grid-cols-12 gap-2 px-4 py-2 text-xs font-medium text-muted-foreground border-b bg-muted/30">
-          <div className="col-span-3">Order</div>
-          <div className="col-span-3">Customer</div>
-          <div className="col-span-2">Status</div>
-          <div className="col-span-2 text-right">Total</div>
-          <div className="col-span-2 text-right">Date</div>
-        </div>
-        <div className="divide-y">
-          {(data ?? []).map((o) => (
-            <Link key={o.id} to="/admin/orders/$id" params={{ id: o.id }} className="grid grid-cols-12 gap-2 px-4 py-3 items-center hover:bg-muted/50 text-sm">
-              <div className="col-span-3 font-medium">{o.order_no}</div>
-              <div className="col-span-3 truncate"><div>{o.name}</div><div className="text-xs text-muted-foreground">{o.phone}</div></div>
-              <div className="col-span-2"><Badge className={statusColor(o.status)}>{statusLabel(o.status)}</Badge></div>
-              <div className="col-span-2 text-right font-semibold">{nprLabel(o.grand_total)}</div>
-              <div className="col-span-2 text-right text-xs text-muted-foreground">{new Date(o.created_at).toLocaleDateString()}</div>
-            </Link>
-          ))}
-          {(data ?? []).length === 0 && <div className="p-8 text-center text-sm text-muted-foreground">No orders match.</div>}
+      {/* Desktop table */}
+      <Card className="overflow-hidden hidden md:block">
+        <div className="overflow-x-auto">
+          <div className="min-w-[720px]">
+            <div className="grid grid-cols-12 gap-2 px-4 py-2 text-xs font-medium text-muted-foreground border-b bg-muted/30">
+              <div className="col-span-3">Order</div>
+              <div className="col-span-3">Customer</div>
+              <div className="col-span-2">Status</div>
+              <div className="col-span-2 text-right">Total</div>
+              <div className="col-span-2 text-right">Date</div>
+            </div>
+            <div className="divide-y">
+              {(data ?? []).map((o) => (
+                <Link key={o.id} to="/admin/orders/$id" params={{ id: o.id }} className="grid grid-cols-12 gap-2 px-4 py-3 items-center hover:bg-muted/50 text-sm">
+                  <div className="col-span-3 font-medium">{o.order_no}</div>
+                  <div className="col-span-3 truncate"><div>{o.name}</div><div className="text-xs text-muted-foreground">{o.phone}</div></div>
+                  <div className="col-span-2"><Badge className={statusColor(o.status)}>{statusLabel(o.status)}</Badge></div>
+                  <div className="col-span-2 text-right font-semibold">{nprLabel(o.grand_total)}</div>
+                  <div className="col-span-2 text-right text-xs text-muted-foreground">{new Date(o.created_at).toLocaleDateString()}</div>
+                </Link>
+              ))}
+              {(data ?? []).length === 0 && <div className="p-8 text-center text-sm text-muted-foreground">No orders match.</div>}
+            </div>
+          </div>
         </div>
       </Card>
+
+      {/* Mobile cards */}
+      <div className="md:hidden space-y-3">
+        {(data ?? []).map((o) => (
+          <Link key={o.id} to="/admin/orders/$id" params={{ id: o.id }} className="block">
+            <Card className="p-3">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <div className="font-semibold truncate">{o.order_no}</div>
+                  <div className="text-sm truncate">{o.name}</div>
+                  <div className="text-xs text-muted-foreground truncate">{o.phone}</div>
+                </div>
+                <Badge className={`${statusColor(o.status)} shrink-0`}>{statusLabel(o.status)}</Badge>
+              </div>
+              <div className="mt-2 flex items-center justify-between text-sm">
+                <span className="text-xs text-muted-foreground">{new Date(o.created_at).toLocaleDateString()}</span>
+                <span className="font-semibold">{nprLabel(o.grand_total)}</span>
+              </div>
+            </Card>
+          </Link>
+        ))}
+        {(data ?? []).length === 0 && <div className="p-8 text-center text-sm text-muted-foreground">No orders match.</div>}
+      </div>
     </div>
   );
 }
