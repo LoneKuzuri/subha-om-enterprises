@@ -183,7 +183,12 @@ function AuthPage() {
                     <Input id="si-email" type="email" required value={siEmail} onChange={(e) => setSiEmail(e.target.value)} />
                   </div>
                   <div className="space-y-1.5">
-                    <Label htmlFor="si-pw">Password</Label>
+                    <div className="flex items-center justify-between">
+                      <Label htmlFor="si-pw">Password</Label>
+                      <button type="button" onClick={() => setTab("forgot")} className="text-xs text-primary hover:underline">
+                        Forgot password?
+                      </button>
+                    </div>
                     <div className="relative">
                       <Input id="si-pw" type={showPw ? "text" : "password"} required value={siPw} onChange={(e) => setSiPw(e.target.value)} />
                       <button type="button" onClick={() => setShowPw((s) => !s)} className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground">
