@@ -42,8 +42,6 @@ function AuthPage() {
   const [suEmail, setSuEmail] = useState("");
   const [suPw, setSuPw] = useState("");
 
-  // forgot
-  const [fpEmail, setFpEmail] = useState("");
 
   // reset (from recovery link)
   const [recovery, setRecovery] = useState(false);
