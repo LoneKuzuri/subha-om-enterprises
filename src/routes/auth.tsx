@@ -122,6 +122,22 @@ function AuthPage() {
     navigate({ to: "/" });
   }
 
+  async function googleSignIn() {
+    setBusy(true);
+    const result = await lovable.auth.signInWithOAuth("google", {
+      redirect_uri: window.location.origin + "/auth" + (redirect ? `?redirect=${encodeURIComponent(redirect)}` : ""),
+    });
+    if (result.error) {
+      setBusy(false);
+      return toast.error(result.error.message ?? "Google sign-in failed");
+    }
+    if (result.redirected) return;
+    // Session set — resolve role and redirect
+    const { data } = await supabase.auth.getUser();
+    setBusy(false);
+    if (data.user) await redirectAfterAuth(data.user.id);
+  }
+
   return (
     <div className="min-h-screen grid lg:grid-cols-2 bg-background">
       <div className="hidden lg:flex flex-col justify-between p-12 bg-gradient-to-br from-primary/95 to-primary text-primary-foreground">
