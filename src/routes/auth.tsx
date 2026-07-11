@@ -98,10 +98,10 @@ function AuthPage() {
     setSiEmail(suEmail);
   }
 
-  async function forgot(e: React.FormEvent) {
-    e.preventDefault();
+  async function forgot() {
+    if (!siEmail) return toast.error("Enter your email above first");
     setBusy(true);
-    const { error } = await supabase.auth.resetPasswordForEmail(fpEmail, {
+    const { error } = await supabase.auth.resetPasswordForEmail(siEmail, {
       redirectTo: window.location.origin + "/auth",
     });
     setBusy(false);
