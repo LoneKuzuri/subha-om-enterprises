@@ -168,10 +168,10 @@ function AuthPage() {
           </CardHeader>
           <CardContent>
             <Tabs value={tab} onValueChange={setTab}>
-              <TabsList className="grid grid-cols-3 w-full">
+              <TabsList className={`grid w-full ${recovery ? "grid-cols-3" : "grid-cols-2"}`}>
                 <TabsTrigger value="signin">Sign in</TabsTrigger>
                 <TabsTrigger value="signup">Sign up</TabsTrigger>
-                <TabsTrigger value="forgot">Forgot</TabsTrigger>
+                {recovery && <TabsTrigger value="reset">Reset</TabsTrigger>}
               </TabsList>
 
               <TabsContent value="signin">
@@ -183,7 +183,7 @@ function AuthPage() {
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between">
                       <Label htmlFor="si-pw">Password</Label>
-                      <button type="button" onClick={() => setTab("forgot")} className="text-xs text-primary hover:underline">
+                      <button type="button" onClick={forgot} disabled={busy} className="text-xs text-primary hover:underline disabled:opacity-50">
                         Forgot password?
                       </button>
                     </div>
@@ -240,8 +240,8 @@ function AuthPage() {
                 </form>
               </TabsContent>
 
-              <TabsContent value="forgot">
-                {recovery ? (
+              {recovery && (
+                <TabsContent value="reset">
                   <form onSubmit={resetPw} className="space-y-4 pt-4">
                     <div className="space-y-1.5">
                       <Label>New password</Label>
@@ -256,18 +256,8 @@ function AuthPage() {
                       {busy && <Loader2 className="mr-2 size-4 animate-spin" />} Update password
                     </Button>
                   </form>
-                ) : (
-                  <form onSubmit={forgot} className="space-y-4 pt-4">
-                    <div className="space-y-1.5">
-                      <Label>Email</Label>
-                      <Input type="email" required value={fpEmail} onChange={(e) => setFpEmail(e.target.value)} />
-                    </div>
-                    <Button className="w-full" disabled={busy}>
-                      {busy && <Loader2 className="mr-2 size-4 animate-spin" />} Send reset link
-                    </Button>
-                  </form>
-                )}
-              </TabsContent>
+                </TabsContent>
+              )}
             </Tabs>
           </CardContent>
         </Card>
