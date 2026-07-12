@@ -1,10 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { ShoppingCart, Moon, Sun, User, LogOut, LayoutDashboard, Menu } from "lucide-react";
+import { ShoppingCart, Moon, Sun, User, LogOut, LayoutDashboard, Menu, Languages, Facebook } from "lucide-react";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/use-auth";
 import { useCart } from "@/lib/cart";
 import { useTheme } from "@/lib/use-theme";
+import { useI18n } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -17,10 +18,13 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
+export const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61579735013674";
+
 export function SiteHeader() {
   const { user, isAdmin } = useAuth();
   const { count } = useCart();
   const { dark, toggle } = useTheme();
+  const { lang, setLang, t } = useI18n();
   const [open, setOpen] = useState(false);
 
   return (
@@ -33,51 +37,47 @@ export function SiteHeader() {
           <div className="hidden sm:block">
             <div className="text-sm font-bold leading-tight">Subha Om Enterprises</div>
             <div className="text-[10px] uppercase tracking-widest text-muted-foreground">
-              Wholesale Kirana
+              {lang === "ne" ? "थोक किराना" : "Wholesale Kirana"}
             </div>
           </div>
         </Link>
 
         <nav className="hidden md:flex items-center gap-1 ml-4">
-          <Link
-            to="/"
-            className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground rounded-md"
-            activeProps={{ className: "text-foreground" }}
-            activeOptions={{ exact: true }}
-          >
-            Home
+          <Link to="/" className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground rounded-md" activeProps={{ className: "text-foreground" }} activeOptions={{ exact: true }}>
+            {t("home")}
           </Link>
-          <Link
-            to="/products"
-            className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground rounded-md"
-            activeProps={{ className: "text-foreground" }}
-          >
-            Products
+          <Link to="/products" className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground rounded-md" activeProps={{ className: "text-foreground" }}>
+            {t("products")}
           </Link>
-          <Link
-            to="/contact"
-            className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground rounded-md"
-            activeProps={{ className: "text-foreground" }}
-          >
-            Contact
+          <Link to="/contact" className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground rounded-md" activeProps={{ className: "text-foreground" }}>
+            {t("contact")}
           </Link>
           {user && (
-            <Link
-              to="/orders"
-              className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground rounded-md"
-              activeProps={{ className: "text-foreground" }}
-            >
-              My Orders
+            <Link to="/orders" className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground rounded-md" activeProps={{ className: "text-foreground" }}>
+              {t("myOrders")}
             </Link>
           )}
         </nav>
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-1 sm:gap-2">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="sm" className="gap-1 px-2" aria-label={t("language")}>
+                <Languages className="size-4" />
+                <span className="text-xs font-semibold uppercase">{lang}</span>
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem onClick={() => setLang("en")}>English</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setLang("ne")}>नेपाली</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+
           <Button variant="ghost" size="icon" onClick={toggle} aria-label="Toggle theme">
             {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
           </Button>
 
-          <Link to="/cart" aria-label="Cart">
+          <Link to="/cart" aria-label={t("cart")}>
             <Button variant="ghost" size="icon" className="relative">
               <ShoppingCart className="size-4" />
               {count > 0 && (
@@ -103,18 +103,14 @@ export function SiteHeader() {
                   <>
                     <DropdownMenuItem asChild>
                       <Link to="/admin" className="flex items-center gap-2">
-                        <LayoutDashboard className="size-4" /> Admin Dashboard
+                        <LayoutDashboard className="size-4" /> {t("adminDashboard")}
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                   </>
                 )}
-                <DropdownMenuItem asChild>
-                  <Link to="/orders">My Orders</Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link to="/profile">Profile</Link>
-                </DropdownMenuItem>
+                <DropdownMenuItem asChild><Link to="/orders">{t("myOrders")}</Link></DropdownMenuItem>
+                <DropdownMenuItem asChild><Link to="/profile">{t("profile")}</Link></DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
                   onClick={async () => {
@@ -122,13 +118,13 @@ export function SiteHeader() {
                     window.location.href = "/";
                   }}
                 >
-                  <LogOut className="size-4 mr-2" /> Sign out
+                  <LogOut className="size-4 mr-2" /> {t("signOut")}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
             <Link to="/auth">
-              <Button size="sm">Sign in</Button>
+              <Button size="sm">{t("signIn")}</Button>
             </Link>
           )}
 
@@ -140,17 +136,17 @@ export function SiteHeader() {
             </SheetTrigger>
             <SheetContent side="right" className="w-72">
               <SheetHeader>
-                <SheetTitle>Menu</SheetTitle>
+                <SheetTitle>{t("menu")}</SheetTitle>
               </SheetHeader>
               <nav className="mt-6 flex flex-col gap-1">
-                <Link to="/" className="px-3 py-2 rounded-md hover:bg-muted text-sm font-medium">Home</Link>
-                <Link to="/products" className="px-3 py-2 rounded-md hover:bg-muted text-sm font-medium">Products</Link>
-                <Link to="/contact" className="px-3 py-2 rounded-md hover:bg-muted text-sm font-medium">Contact</Link>
-                <Link to="/cart" className="px-3 py-2 rounded-md hover:bg-muted text-sm font-medium">Cart {count > 0 && <Badge className="ml-1">{count}</Badge>}</Link>
-                {user && <Link to="/orders" className="px-3 py-2 rounded-md hover:bg-muted text-sm font-medium">My Orders</Link>}
-                {user && <Link to="/profile" className="px-3 py-2 rounded-md hover:bg-muted text-sm font-medium">Profile</Link>}
-                {isAdmin && <Link to="/admin" className="px-3 py-2 rounded-md hover:bg-muted text-sm font-medium">Admin Dashboard</Link>}
-                {!user && <Link to="/auth" className="px-3 py-2 rounded-md hover:bg-muted text-sm font-medium">Sign in</Link>}
+                <Link to="/" className="px-3 py-2 rounded-md hover:bg-muted text-sm font-medium">{t("home")}</Link>
+                <Link to="/products" className="px-3 py-2 rounded-md hover:bg-muted text-sm font-medium">{t("products")}</Link>
+                <Link to="/contact" className="px-3 py-2 rounded-md hover:bg-muted text-sm font-medium">{t("contact")}</Link>
+                <Link to="/cart" className="px-3 py-2 rounded-md hover:bg-muted text-sm font-medium">{t("cart")} {count > 0 && <Badge className="ml-1">{count}</Badge>}</Link>
+                {user && <Link to="/orders" className="px-3 py-2 rounded-md hover:bg-muted text-sm font-medium">{t("myOrders")}</Link>}
+                {user && <Link to="/profile" className="px-3 py-2 rounded-md hover:bg-muted text-sm font-medium">{t("profile")}</Link>}
+                {isAdmin && <Link to="/admin" className="px-3 py-2 rounded-md hover:bg-muted text-sm font-medium">{t("adminDashboard")}</Link>}
+                {!user && <Link to="/auth" className="px-3 py-2 rounded-md hover:bg-muted text-sm font-medium">{t("signIn")}</Link>}
               </nav>
             </SheetContent>
           </Sheet>
@@ -161,14 +157,29 @@ export function SiteHeader() {
 }
 
 export function SiteFooter() {
+  const { t } = useI18n();
   return (
     <footer className="border-t mt-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8 text-sm text-muted-foreground flex flex-col sm:flex-row justify-between gap-4">
         <div>
           <div className="font-semibold text-foreground">Subha Om Enterprises</div>
-          <div>Wholesale Kirana Store · Nepal</div>
+          <div>{t("tagline")}</div>
         </div>
-        <div className="text-xs">© {new Date().getFullYear()} Subha Om Enterprises. All rights reserved.</div>
+        <div className="flex flex-col sm:items-end gap-2">
+          <div className="flex items-center gap-3">
+            <span className="text-xs">{t("followUs")}:</span>
+            <a
+              href={FACEBOOK_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+              className="inline-flex size-8 items-center justify-center rounded-full bg-[#1877F2] text-white hover:opacity-90 transition"
+            >
+              <Facebook className="size-4" />
+            </a>
+          </div>
+          <div className="text-xs">© {new Date().getFullYear()} Subha Om Enterprises. {t("allRights")}</div>
+        </div>
       </div>
     </footer>
   );
