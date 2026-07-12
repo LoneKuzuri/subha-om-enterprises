@@ -64,6 +64,7 @@ export type Database = {
           created_at: string
           id: string
           name: string
+          name_ne: string | null
           parent_id: string | null
           slug: string
         }
@@ -71,6 +72,7 @@ export type Database = {
           created_at?: string
           id?: string
           name: string
+          name_ne?: string | null
           parent_id?: string | null
           slug: string
         }
@@ -78,6 +80,7 @@ export type Database = {
           created_at?: string
           id?: string
           name?: string
+          name_ne?: string | null
           parent_id?: string | null
           slug?: string
         }
@@ -90,6 +93,39 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      gallery_images: {
+        Row: {
+          active: boolean
+          caption: string | null
+          caption_ne: string | null
+          created_at: string
+          id: string
+          image_url: string
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          caption?: string | null
+          caption_ne?: string | null
+          created_at?: string
+          id?: string
+          image_url: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          caption?: string | null
+          caption_ne?: string | null
+          created_at?: string
+          id?: string
+          image_url?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
       }
       inventory_movements: {
         Row: {
@@ -263,11 +299,13 @@ export type Database = {
           category_id: string | null
           created_at: string
           description: string | null
+          description_ne: string | null
           featured: boolean
           id: string
           image_url: string | null
           min_order_qty: number
           name: string
+          name_ne: string | null
           package_size: string | null
           retail_price: number | null
           sku: string
@@ -283,11 +321,13 @@ export type Database = {
           category_id?: string | null
           created_at?: string
           description?: string | null
+          description_ne?: string | null
           featured?: boolean
           id?: string
           image_url?: string | null
           min_order_qty?: number
           name: string
+          name_ne?: string | null
           package_size?: string | null
           retail_price?: number | null
           sku: string
@@ -303,11 +343,13 @@ export type Database = {
           category_id?: string | null
           created_at?: string
           description?: string | null
+          description_ne?: string | null
           featured?: boolean
           id?: string
           image_url?: string | null
           min_order_qty?: number
           name?: string
+          name_ne?: string | null
           package_size?: string | null
           retail_price?: number | null
           sku?: string
