@@ -10,13 +10,16 @@ import { Card } from "@/components/ui/card";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
+import { uploadPublicImage } from "@/lib/storage";
 
 type Product = {
   id?: string;
   sku: string;
   barcode?: string | null;
   name: string;
+  name_ne?: string | null;
   description?: string | null;
+  description_ne?: string | null;
   category_id?: string | null;
   brand_id?: string | null;
   unit: string;
@@ -46,6 +49,7 @@ export function ProductForm({ initial, onSaved }: { initial?: Partial<Product>; 
     featured: false, active: true, ...initial,
   } as Product);
   const [busy, setBusy] = useState(false);
+  const [uploading, setUploading] = useState(false);
 
   function upd<K extends keyof Product>(k: K, v: Product[K]) { setForm((f) => ({ ...f, [k]: v })); }
 
@@ -67,11 +71,17 @@ export function ProductForm({ initial, onSaved }: { initial?: Partial<Product>; 
   }
 
   async function uploadImage(file: File) {
-    // Storage bucket not available; convert to data URL for preview / paste URL instead.
-    const reader = new FileReader();
-    reader.onload = () => upd("image_url", String(reader.result));
-    reader.readAsDataURL(file);
-    toast.message("Using local preview. For production, paste an image URL.");
+    setUploading(true);
+    try {
+      const url = await uploadPublicImage(file, "products");
+      upd("image_url", url);
+      toast.success("Image uploaded");
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "Upload failed";
+      toast.error(msg);
+    } finally {
+      setUploading(false);
+    }
   }
 
   return (
