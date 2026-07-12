@@ -93,8 +93,14 @@ export function ProductForm({ initial, onSaved }: { initial?: Partial<Product>; 
             <div className="space-y-1.5"><Label>SKU *</Label><Input required value={form.sku} onChange={(e) => upd("sku", e.target.value)} /></div>
             <div className="space-y-1.5"><Label>Barcode</Label><Input value={form.barcode ?? ""} onChange={(e) => upd("barcode", e.target.value)} /></div>
           </div>
-          <div className="space-y-1.5"><Label>Name *</Label><Input required value={form.name} onChange={(e) => upd("name", e.target.value)} /></div>
-          <div className="space-y-1.5"><Label>Description</Label><Textarea rows={3} value={form.description ?? ""} onChange={(e) => upd("description", e.target.value)} /></div>
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div className="space-y-1.5"><Label>Name (English) *</Label><Input required value={form.name} onChange={(e) => upd("name", e.target.value)} /></div>
+            <div className="space-y-1.5"><Label>Name (नेपाली)</Label><Input value={form.name_ne ?? ""} onChange={(e) => upd("name_ne", e.target.value)} placeholder="नेपाली नाम" /></div>
+          </div>
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div className="space-y-1.5"><Label>Description (English)</Label><Textarea rows={3} value={form.description ?? ""} onChange={(e) => upd("description", e.target.value)} /></div>
+            <div className="space-y-1.5"><Label>Description (नेपाली)</Label><Textarea rows={3} value={form.description_ne ?? ""} onChange={(e) => upd("description_ne", e.target.value)} /></div>
+          </div>
           <div className="grid sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
               <Label>Category</Label>
@@ -141,7 +147,8 @@ export function ProductForm({ initial, onSaved }: { initial?: Partial<Product>; 
           <div className="space-y-1.5"><Label>Image URL</Label><Input value={form.image_url ?? ""} onChange={(e) => upd("image_url", e.target.value)} placeholder="https://..." /></div>
           <div className="space-y-1.5">
             <Label>Or upload</Label>
-            <Input type="file" accept="image/*" onChange={(e) => e.target.files?.[0] && uploadImage(e.target.files[0])} />
+            <Input type="file" accept="image/*" disabled={uploading} onChange={(e) => e.target.files?.[0] && uploadImage(e.target.files[0])} />
+            {uploading && <div className="text-xs text-muted-foreground flex items-center gap-1"><Loader2 className="size-3 animate-spin" /> Uploading…</div>}
           </div>
         </Card>
 
