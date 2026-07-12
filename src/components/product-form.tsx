@@ -10,13 +10,16 @@ import { Card } from "@/components/ui/card";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
+import { uploadPublicImage } from "@/lib/storage";
 
 type Product = {
   id?: string;
   sku: string;
   barcode?: string | null;
   name: string;
+  name_ne?: string | null;
   description?: string | null;
+  description_ne?: string | null;
   category_id?: string | null;
   brand_id?: string | null;
   unit: string;
@@ -46,6 +49,7 @@ export function ProductForm({ initial, onSaved }: { initial?: Partial<Product>; 
     featured: false, active: true, ...initial,
   } as Product);
   const [busy, setBusy] = useState(false);
+  const [uploading, setUploading] = useState(false);
 
   function upd<K extends keyof Product>(k: K, v: Product[K]) { setForm((f) => ({ ...f, [k]: v })); }
 
@@ -67,11 +71,17 @@ export function ProductForm({ initial, onSaved }: { initial?: Partial<Product>; 
   }
 
   async function uploadImage(file: File) {
-    // Storage bucket not available; convert to data URL for preview / paste URL instead.
-    const reader = new FileReader();
-    reader.onload = () => upd("image_url", String(reader.result));
-    reader.readAsDataURL(file);
-    toast.message("Using local preview. For production, paste an image URL.");
+    setUploading(true);
+    try {
+      const url = await uploadPublicImage(file, "products");
+      upd("image_url", url);
+      toast.success("Image uploaded");
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "Upload failed";
+      toast.error(msg);
+    } finally {
+      setUploading(false);
+    }
   }
 
   return (
@@ -83,8 +93,14 @@ export function ProductForm({ initial, onSaved }: { initial?: Partial<Product>; 
             <div className="space-y-1.5"><Label>SKU *</Label><Input required value={form.sku} onChange={(e) => upd("sku", e.target.value)} /></div>
             <div className="space-y-1.5"><Label>Barcode</Label><Input value={form.barcode ?? ""} onChange={(e) => upd("barcode", e.target.value)} /></div>
           </div>
-          <div className="space-y-1.5"><Label>Name *</Label><Input required value={form.name} onChange={(e) => upd("name", e.target.value)} /></div>
-          <div className="space-y-1.5"><Label>Description</Label><Textarea rows={3} value={form.description ?? ""} onChange={(e) => upd("description", e.target.value)} /></div>
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div className="space-y-1.5"><Label>Name (English) *</Label><Input required value={form.name} onChange={(e) => upd("name", e.target.value)} /></div>
+            <div className="space-y-1.5"><Label>Name (नेपाली)</Label><Input value={form.name_ne ?? ""} onChange={(e) => upd("name_ne", e.target.value)} placeholder="नेपाली नाम" /></div>
+          </div>
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div className="space-y-1.5"><Label>Description (English)</Label><Textarea rows={3} value={form.description ?? ""} onChange={(e) => upd("description", e.target.value)} /></div>
+            <div className="space-y-1.5"><Label>Description (नेपाली)</Label><Textarea rows={3} value={form.description_ne ?? ""} onChange={(e) => upd("description_ne", e.target.value)} /></div>
+          </div>
           <div className="grid sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
               <Label>Category</Label>
@@ -131,7 +147,8 @@ export function ProductForm({ initial, onSaved }: { initial?: Partial<Product>; 
           <div className="space-y-1.5"><Label>Image URL</Label><Input value={form.image_url ?? ""} onChange={(e) => upd("image_url", e.target.value)} placeholder="https://..." /></div>
           <div className="space-y-1.5">
             <Label>Or upload</Label>
-            <Input type="file" accept="image/*" onChange={(e) => e.target.files?.[0] && uploadImage(e.target.files[0])} />
+            <Input type="file" accept="image/*" disabled={uploading} onChange={(e) => e.target.files?.[0] && uploadImage(e.target.files[0])} />
+            {uploading && <div className="text-xs text-muted-foreground flex items-center gap-1"><Loader2 className="size-3 animate-spin" /> Uploading…</div>}
           </div>
         </Card>
 

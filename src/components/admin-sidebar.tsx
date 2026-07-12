@@ -9,6 +9,7 @@ import {
   Warehouse,
   BarChart3,
   Settings,
+  Image as ImageIcon,
 } from "lucide-react";
 import {
   Sidebar,
@@ -28,6 +29,7 @@ const nav = [
   { title: "Products", url: "/admin/products", icon: Package },
   { title: "Categories", url: "/admin/categories", icon: Tag },
   { title: "Brands", url: "/admin/brands", icon: Award },
+  { title: "Gallery", url: "/admin/gallery", icon: ImageIcon },
   { title: "Customers", url: "/admin/customers", icon: Users },
   { title: "Inventory", url: "/admin/inventory", icon: Warehouse },
   { title: "Reports", url: "/admin/reports", icon: BarChart3 },
