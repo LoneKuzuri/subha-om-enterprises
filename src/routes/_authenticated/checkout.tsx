@@ -131,10 +131,6 @@ function Checkout() {
             <div className="font-semibold">Order summary</div>
             <div className="flex justify-between text-sm"><span className="text-muted-foreground">Subtotal</span><span>{nprLabel(subtotal)}</span></div>
             <div className="flex justify-between text-sm"><span className="text-muted-foreground">VAT ({vatPct}%)</span><span>{nprLabel(vatAmt)}</span></div>
-            <div className="space-y-1.5">
-              <Label className="text-xs">Discount (NPR)</Label>
-              <Input type="number" min={0} value={discount} onChange={(e) => setDiscount(Math.max(0, Number(e.target.value) || 0))} />
-            </div>
             <div className="border-t pt-3 flex justify-between font-bold text-lg"><span>Total</span><span>{nprLabel(grand)}</span></div>
             <Button type="submit" className="w-full" size="lg" disabled={busy}>
               {busy ? <Loader2 className="mr-2 size-4 animate-spin" /> : <MessageCircle className="mr-2 size-4" />}
