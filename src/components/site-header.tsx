@@ -152,6 +152,7 @@ export function SiteHeader() {
           </Sheet>
         </div>
       </div>
+      <div className="h-px w-full rule-gold opacity-60" />
     </header>
   );
 }
@@ -159,27 +160,32 @@ export function SiteHeader() {
 export function SiteFooter() {
   const { t } = useI18n();
   return (
-    <footer className="border-t mt-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8 text-sm text-muted-foreground flex flex-col sm:flex-row justify-between gap-4">
-        <div>
-          <div className="font-semibold text-foreground">Subha Om Enterprises</div>
-          <div>{t("tagline")}</div>
+    <footer className="mt-16 surface-royal">
+      <div className="h-px w-full rule-gold" />
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 py-10 text-sm flex flex-col sm:flex-row justify-between gap-6">
+        <div className="flex gap-3">
+          <BrandMark className="size-12" />
+          <div>
+            <div className="font-display text-lg font-bold text-gold">Subha Om Enterprises</div>
+            <div className="opacity-70">{t("tagline")}</div>
+          </div>
         </div>
-        <div className="flex flex-col sm:items-end gap-2">
+        <div className="flex flex-col sm:items-end gap-3">
           <div className="flex items-center gap-3">
-            <span className="text-xs">{t("followUs")}:</span>
+            <span className="text-xs uppercase tracking-[0.18em] opacity-70">{t("followUs")}</span>
             <a
               href={FACEBOOK_URL}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Facebook"
-              className="inline-flex size-8 items-center justify-center rounded-full bg-[#1877F2] text-white hover:opacity-90 transition"
+              className="inline-flex size-9 items-center justify-center rounded-full border border-accent/40 text-accent hover:bg-accent hover:text-accent-foreground transition"
             >
               <Facebook className="size-4" />
             </a>
           </div>
-          <div className="text-xs">© {new Date().getFullYear()} Subha Om Enterprises. {t("allRights")}</div>
+          <div className="text-xs opacity-60">© {new Date().getFullYear()} Subha Om Enterprises. {t("allRights")}</div>
         </div>
+
       </div>
     </footer>
   );
