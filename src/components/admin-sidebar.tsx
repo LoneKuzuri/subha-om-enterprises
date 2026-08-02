@@ -22,6 +22,8 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
+import { BrandMark } from "@/components/brand-logo";
+
 
 const nav = [
   { title: "Dashboard", url: "/admin", icon: LayoutDashboard, exact: true },
