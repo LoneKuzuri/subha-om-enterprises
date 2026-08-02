@@ -1,3 +1,4 @@
+import { BrandMark } from "@/components/brand-logo";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { z } from "zod";
@@ -138,34 +139,38 @@ function AuthPage() {
 
   return (
     <div className="min-h-screen grid lg:grid-cols-2 bg-background">
-      <div className="hidden lg:flex flex-col justify-between p-12 bg-gradient-to-br from-primary/95 to-primary text-primary-foreground">
-        <div className="flex items-center gap-2">
-          <div className="grid size-10 place-items-center rounded-xl bg-white/15 backdrop-blur font-bold">SO</div>
+      <div className="hidden lg:flex flex-col justify-between p-12 surface-royal relative">
+        <div className="flex items-center gap-3">
+          <BrandMark className="size-11" />
           <div>
-            <div className="font-bold">Subha Om Enterprises</div>
-            <div className="text-xs opacity-80 uppercase tracking-widest">Wholesale Kirana</div>
+            <div className="font-display text-lg font-bold text-gold">Subha Om Enterprises</div>
+            <div className="text-[10px] opacity-70 uppercase tracking-[0.2em]">Wholesale Kirana</div>
           </div>
         </div>
         <div>
-          <h1 className="text-4xl font-bold leading-tight max-w-md">
-            Nepal's wholesale kirana ordering, made simple.
+          <h1 className="font-display text-5xl font-bold leading-[1.08] max-w-md">
+            Nepal's wholesale kirana ordering, <span className="text-gold">made simple.</span>
           </h1>
-          <p className="mt-4 max-w-md text-white/85">
+          <div className="mt-6 h-px w-24 rule-gold" />
+          <p className="mt-5 max-w-md opacity-75">
             Browse rice, oils, spices, snacks and household essentials at wholesale prices. Place orders
             online and confirm instantly on WhatsApp.
           </p>
         </div>
-        <div className="text-xs opacity-75">
+        <div className="text-xs opacity-60">
           © {new Date().getFullYear()} Subha Om Enterprises. Nepal.
         </div>
+        <div className="absolute inset-y-0 right-0 w-px rule-gold opacity-50" />
       </div>
 
       <div className="flex items-center justify-center p-6 sm:p-10">
-        <Card className="w-full max-w-md shadow-lg">
-          <CardHeader>
-            <CardTitle>Welcome</CardTitle>
+        <Card className="w-full max-w-md shadow-royal">
+          <CardHeader className="text-center">
+            <BrandMark className="mx-auto size-16 lg:hidden" />
+            <CardTitle className="font-display text-3xl">Welcome</CardTitle>
             <CardDescription>Sign in or create a wholesale account</CardDescription>
           </CardHeader>
+
           <CardContent>
             <Tabs value={tab} onValueChange={setTab}>
               <TabsList className={`grid w-full ${recovery ? "grid-cols-3" : "grid-cols-2"}`}>

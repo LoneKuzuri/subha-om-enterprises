@@ -9,6 +9,8 @@ import { useI18n } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { BrandLockup, BrandMark } from "@/components/brand-logo";
+
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -28,36 +30,34 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b bg-background/80 backdrop-blur">
+    <header className="sticky top-0 z-40 w-full bg-background/85 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6">
-        <Link to="/" className="flex items-center gap-2 shrink-0">
-          <div className="grid size-9 place-items-center rounded-xl bg-primary text-primary-foreground font-bold shadow-sm">
-            SO
-          </div>
-          <div className="hidden sm:block">
-            <div className="text-sm font-bold leading-tight">Subha Om Enterprises</div>
-            <div className="text-[10px] uppercase tracking-widest text-muted-foreground">
-              {lang === "ne" ? "थोक किराना" : "Wholesale Kirana"}
-            </div>
-          </div>
+        <Link to="/" className="shrink-0">
+          <BrandLockup
+            subtitle={lang === "ne" ? "थोक किराना" : "Wholesale Kirana"}
+            className="[&>span:last-child]:hidden sm:[&>span:last-child]:block"
+          />
         </Link>
 
         <nav className="hidden md:flex items-center gap-1 ml-4">
-          <Link to="/" className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground rounded-md" activeProps={{ className: "text-foreground" }} activeOptions={{ exact: true }}>
-            {t("home")}
-          </Link>
-          <Link to="/products" className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground rounded-md" activeProps={{ className: "text-foreground" }}>
-            {t("products")}
-          </Link>
-          <Link to="/contact" className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground rounded-md" activeProps={{ className: "text-foreground" }}>
-            {t("contact")}
-          </Link>
-          {user && (
-            <Link to="/orders" className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground rounded-md" activeProps={{ className: "text-foreground" }}>
-              {t("myOrders")}
+          {[
+            { to: "/", label: t("home"), exact: true },
+            { to: "/products", label: t("products") },
+            { to: "/contact", label: t("contact") },
+            ...(user ? [{ to: "/orders", label: t("myOrders") }] : []),
+          ].map((l) => (
+            <Link
+              key={l.to}
+              to={l.to}
+              className="relative px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary dark:hover:text-accent"
+              activeProps={{ className: "text-primary dark:text-accent after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:rounded-full after:rule-gold" }}
+              activeOptions={l.exact ? { exact: true } : undefined}
+            >
+              {l.label}
             </Link>
-          )}
+          ))}
         </nav>
+
 
         <div className="ml-auto flex items-center gap-1 sm:gap-2">
           <DropdownMenu>
@@ -152,6 +152,7 @@ export function SiteHeader() {
           </Sheet>
         </div>
       </div>
+      <div className="h-px w-full rule-gold opacity-60" />
     </header>
   );
 }
@@ -159,27 +160,32 @@ export function SiteHeader() {
 export function SiteFooter() {
   const { t } = useI18n();
   return (
-    <footer className="border-t mt-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8 text-sm text-muted-foreground flex flex-col sm:flex-row justify-between gap-4">
-        <div>
-          <div className="font-semibold text-foreground">Subha Om Enterprises</div>
-          <div>{t("tagline")}</div>
+    <footer className="mt-16 surface-royal">
+      <div className="h-px w-full rule-gold" />
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 py-10 text-sm flex flex-col sm:flex-row justify-between gap-6">
+        <div className="flex gap-3">
+          <BrandMark className="size-12" />
+          <div>
+            <div className="font-display text-lg font-bold text-gold">Subha Om Enterprises</div>
+            <div className="opacity-70">{t("tagline")}</div>
+          </div>
         </div>
-        <div className="flex flex-col sm:items-end gap-2">
+        <div className="flex flex-col sm:items-end gap-3">
           <div className="flex items-center gap-3">
-            <span className="text-xs">{t("followUs")}:</span>
+            <span className="text-xs uppercase tracking-[0.18em] opacity-70">{t("followUs")}</span>
             <a
               href={FACEBOOK_URL}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Facebook"
-              className="inline-flex size-8 items-center justify-center rounded-full bg-[#1877F2] text-white hover:opacity-90 transition"
+              className="inline-flex size-9 items-center justify-center rounded-full border border-accent/40 text-accent hover:bg-accent hover:text-accent-foreground transition"
             >
               <Facebook className="size-4" />
             </a>
           </div>
-          <div className="text-xs">© {new Date().getFullYear()} Subha Om Enterprises. {t("allRights")}</div>
+          <div className="text-xs opacity-60">© {new Date().getFullYear()} Subha Om Enterprises. {t("allRights")}</div>
         </div>
+
       </div>
     </footer>
   );
