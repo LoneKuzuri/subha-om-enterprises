@@ -31,7 +31,9 @@ function Checkout() {
   const [address, setAddress] = useState("");
   const [email, setEmail] = useState("");
   const [notes, setNotes] = useState("");
-  const [discount, setDiscount] = useState(0);
+  // Discounts are applied server-side by admins only; customers cannot set one.
+  const discount = 0;
+
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
