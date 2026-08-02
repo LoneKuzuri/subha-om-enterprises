@@ -9,6 +9,8 @@ import { ArrowRight, Truck, ShieldCheck, MessageCircle, Package, X } from "lucid
 import { Skeleton } from "@/components/ui/skeleton";
 import { useI18n } from "@/lib/i18n";
 import shopFront from "@/assets/shop-front.jpg.asset.json";
+import { BrandMark } from "@/components/brand-logo";
+
 
 export const Route = createFileRoute("/")({
   component: Home,
