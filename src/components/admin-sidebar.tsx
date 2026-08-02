@@ -40,19 +40,18 @@ export function AdminSidebar() {
   const pathname = useRouterState({ select: (r) => r.location.pathname });
   return (
     <Sidebar collapsible="icon">
-      <SidebarHeader className="border-b">
+      <SidebarHeader className="border-b border-sidebar-border">
         <Link to="/" className="flex items-center gap-2 px-2 py-2">
-          <div className="grid size-8 place-items-center rounded-lg bg-primary text-primary-foreground font-bold text-xs shrink-0">
-            SO
-          </div>
+          <BrandMark className="size-8" />
           <div className="min-w-0">
-            <div className="text-sm font-bold truncate">Subha Om</div>
-            <div className="text-[10px] uppercase tracking-widest text-muted-foreground truncate">
+            <div className="font-display text-base font-bold truncate text-gold">Subha Om</div>
+            <div className="text-[10px] uppercase tracking-[0.18em] text-sidebar-foreground/60 truncate">
               Admin
             </div>
           </div>
         </Link>
       </SidebarHeader>
+
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupLabel>Manage</SidebarGroupLabel>
