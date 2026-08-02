@@ -127,7 +127,7 @@ function Home() {
 
 
       <section className="mx-auto max-w-7xl px-4 sm:px-6 py-8">
-        <h2 className="text-xl font-bold mb-4">{t("shopByCategory")}</h2>
+        <h2 className="font-display text-3xl font-bold mb-4">{t("shopByCategory")}</h2>
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
           {(categories ?? []).map((c: { id: string; name: string; name_ne?: string | null; slug: string }) => (
             <Link
@@ -144,7 +144,7 @@ function Home() {
 
       <section className="mx-auto max-w-7xl px-4 sm:px-6 py-8">
         <div className="flex items-end justify-between mb-4">
-          <h2 className="text-xl font-bold">{t("featuredDeals")}</h2>
+          <h2 className="font-display text-3xl font-bold">{t("featuredDeals")}</h2>
           <Link to="/products" className="text-sm text-primary hover:underline">
             {t("viewAll")} →
           </Link>
@@ -161,7 +161,7 @@ function Home() {
       {(gallery ?? []).length > 0 && (
         <section className="mx-auto max-w-7xl px-4 sm:px-6 py-10">
           <div className="mb-4">
-            <h2 className="text-xl font-bold">{t("gallery")}</h2>
+            <h2 className="font-display text-3xl font-bold">{t("gallery")}</h2>
             <p className="text-sm text-muted-foreground">{t("gallerySubtitle")}</p>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
