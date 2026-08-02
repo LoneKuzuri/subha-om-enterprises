@@ -28,36 +28,34 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b bg-background/80 backdrop-blur">
+    <header className="sticky top-0 z-40 w-full bg-background/85 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6">
-        <Link to="/" className="flex items-center gap-2 shrink-0">
-          <div className="grid size-9 place-items-center rounded-xl bg-primary text-primary-foreground font-bold shadow-sm">
-            SO
-          </div>
-          <div className="hidden sm:block">
-            <div className="text-sm font-bold leading-tight">Subha Om Enterprises</div>
-            <div className="text-[10px] uppercase tracking-widest text-muted-foreground">
-              {lang === "ne" ? "थोक किराना" : "Wholesale Kirana"}
-            </div>
-          </div>
+        <Link to="/" className="shrink-0">
+          <BrandLockup
+            subtitle={lang === "ne" ? "थोक किराना" : "Wholesale Kirana"}
+            className="[&>span:last-child]:hidden sm:[&>span:last-child]:block"
+          />
         </Link>
 
         <nav className="hidden md:flex items-center gap-1 ml-4">
-          <Link to="/" className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground rounded-md" activeProps={{ className: "text-foreground" }} activeOptions={{ exact: true }}>
-            {t("home")}
-          </Link>
-          <Link to="/products" className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground rounded-md" activeProps={{ className: "text-foreground" }}>
-            {t("products")}
-          </Link>
-          <Link to="/contact" className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground rounded-md" activeProps={{ className: "text-foreground" }}>
-            {t("contact")}
-          </Link>
-          {user && (
-            <Link to="/orders" className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground rounded-md" activeProps={{ className: "text-foreground" }}>
-              {t("myOrders")}
+          {[
+            { to: "/", label: t("home"), exact: true },
+            { to: "/products", label: t("products") },
+            { to: "/contact", label: t("contact") },
+            ...(user ? [{ to: "/orders", label: t("myOrders") }] : []),
+          ].map((l) => (
+            <Link
+              key={l.to}
+              to={l.to}
+              className="relative px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary dark:hover:text-accent"
+              activeProps={{ className: "text-primary dark:text-accent after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:rounded-full after:rule-gold" }}
+              activeOptions={l.exact ? { exact: true } : undefined}
+            >
+              {l.label}
             </Link>
-          )}
+          ))}
         </nav>
+
 
         <div className="ml-auto flex items-center gap-1 sm:gap-2">
           <DropdownMenu>
