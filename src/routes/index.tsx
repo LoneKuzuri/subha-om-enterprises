@@ -56,37 +56,45 @@ function Home() {
 
   return (
     <PublicLayout>
-      <section className="relative overflow-hidden border-b bg-gradient-to-br from-primary/5 via-background to-accent/10">
+      <section className="relative overflow-hidden surface-royal">
+        <div
+          className="pointer-events-none absolute -right-24 -top-24 size-[420px] rounded-full opacity-[0.07] blur-2xl rule-gold"
+          aria-hidden
+        />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 py-16 sm:py-24 grid lg:grid-cols-2 gap-10 items-center">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border bg-background/60 backdrop-blur px-3 py-1 text-xs text-muted-foreground">
-              <span className="size-2 rounded-full bg-success" /> {t("heroBadge")}
+            <div className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-white/5 px-3 py-1 text-xs text-accent">
+              <span className="size-1.5 rounded-full bg-accent" /> {t("heroBadge")}
             </div>
-            <h1 className="mt-4 text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
+            <h1 className="mt-5 font-display text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.05]">
               {t("heroTitle1")}<br />
-              <span className="text-primary">{t("heroTitle2")}</span>
+              <span className="text-gold">{t("heroTitle2")}</span>
             </h1>
-            <p className="mt-5 text-lg text-muted-foreground max-w-lg">{t("heroSubtitle")}</p>
+            <div className="mt-6 h-px w-24 rule-gold" />
+            <p className="mt-5 text-lg opacity-75 max-w-lg">{t("heroSubtitle")}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/products">
-                <Button size="lg" className="gap-2">
+                <Button size="lg" className="gap-2 bg-accent text-accent-foreground hover:bg-accent/90">
                   {t("browseProducts")} <ArrowRight className="size-4" />
                 </Button>
               </Link>
               <Link to="/auth">
-                <Button size="lg" variant="outline">{t("openAccount")}</Button>
+                <Button size="lg" variant="outline" className="border-accent/40 bg-transparent text-accent hover:bg-accent hover:text-accent-foreground">
+                  {t("openAccount")}
+                </Button>
               </Link>
             </div>
           </div>
           <div className="relative hidden lg:block">
-            <div className="aspect-[4/3] rounded-3xl overflow-hidden border shadow-xl bg-muted">
+            <div className="aspect-[4/3] rounded-3xl overflow-hidden border border-accent/25 shadow-royal bg-muted">
               <img
                 src={shopFront.url}
                 alt="Subha Om Enterprises storefront"
                 className="w-full h-full object-cover"
               />
             </div>
-            <div className="absolute -bottom-6 -left-6 bg-card border rounded-2xl p-4 shadow-lg w-56">
+            <BrandMark className="absolute -top-8 -right-6 size-24 shadow-royal" />
+            <div className="absolute -bottom-6 -left-6 bg-card text-card-foreground border rounded-2xl p-4 shadow-lg w-56">
               <div className="text-xs text-muted-foreground">{t("fastest")}</div>
               <div className="mt-1 font-semibold flex items-center gap-2">
                 <MessageCircle className="size-4 text-success" /> {t("waTap")}
@@ -94,6 +102,7 @@ function Home() {
             </div>
           </div>
         </div>
+        <div className="h-px w-full rule-gold" />
       </section>
 
       <section className="mx-auto max-w-7xl px-4 sm:px-6 py-12 grid sm:grid-cols-3 gap-4">
@@ -102,8 +111,8 @@ function Home() {
           { icon: Truck, title: t("feat2Title"), desc: t("feat2Desc") },
           { icon: ShieldCheck, title: t("feat3Title"), desc: t("feat3Desc") },
         ].map((f) => (
-          <div key={f.title} className="rounded-2xl border bg-card p-5 flex gap-3">
-            <div className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary shrink-0">
+          <div key={f.title} className="rounded-2xl border bg-card p-5 flex gap-3 transition hover:border-accent/60 hover:shadow-royal">
+            <div className="grid size-10 place-items-center rounded-xl bg-primary text-accent shrink-0">
               <f.icon className="size-5" />
             </div>
             <div>
@@ -113,6 +122,7 @@ function Home() {
           </div>
         ))}
       </section>
+
 
       <section className="mx-auto max-w-7xl px-4 sm:px-6 py-8">
         <h2 className="text-xl font-bold mb-4">{t("shopByCategory")}</h2>
