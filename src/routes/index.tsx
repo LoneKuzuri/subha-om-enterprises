@@ -10,6 +10,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useI18n } from "@/lib/i18n";
 import shopFront from "@/assets/shop-front.jpg.asset.json";
 import { BrandMark } from "@/components/brand-logo";
+import { StorageImage } from "@/components/storage-image";
 
 
 export const Route = createFileRoute("/")({
@@ -174,7 +175,7 @@ function Home() {
                   onClick={() => setLightbox({ url: g.image_url, caption: cap })}
                   className="group relative aspect-square overflow-hidden rounded-xl border bg-muted"
                 >
-                  <img
+                  <StorageImage
                     src={g.image_url}
                     alt={cap || "Gallery image"}
                     loading="lazy"
@@ -209,7 +210,7 @@ function Home() {
             <X className="size-5" />
           </button>
           <div className="max-w-5xl max-h-[90vh] flex flex-col items-center gap-3" onClick={(e) => e.stopPropagation()}>
-            <img src={lightbox.url} alt={lightbox.caption} className="max-h-[80vh] max-w-full object-contain rounded-lg" />
+            <StorageImage src={lightbox.url} alt={lightbox.caption} className="max-h-[80vh] max-w-full object-contain rounded-lg" />
             {lightbox.caption && <div className="text-white text-sm text-center">{lightbox.caption}</div>}
           </div>
         </div>
