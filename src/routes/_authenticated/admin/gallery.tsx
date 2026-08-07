@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { uploadPublicImage } from "@/lib/storage";
+import { StorageImage } from "@/components/storage-image";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -159,7 +160,7 @@ function AdminGallery() {
             <Label>Preview</Label>
             <div className="mt-1.5 aspect-square rounded-lg border bg-muted overflow-hidden grid place-items-center">
               {imageUrl ? (
-                <img src={imageUrl} alt="preview" className="w-full h-full object-cover" />
+                <StorageImage src={imageUrl} alt="preview" className="w-full h-full object-cover" />
               ) : (
                 <span className="text-sm text-muted-foreground">No image selected</span>
               )}
@@ -179,7 +180,7 @@ function AdminGallery() {
             {images!.map((img) => (
               <Card key={img.id} className="overflow-hidden">
                 <div className="aspect-square bg-muted">
-                  <img src={img.image_url} alt={img.caption ?? ""} className="w-full h-full object-cover" />
+                  <StorageImage src={img.image_url} alt={img.caption ?? ""} className="w-full h-full object-cover" />
                 </div>
                 <div className="p-3 space-y-2">
                   <Input
