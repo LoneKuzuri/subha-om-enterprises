@@ -10,6 +10,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useI18n } from "@/lib/i18n";
 import shopFront from "@/assets/shop-front.jpg.asset.json";
 import { BrandMark } from "@/components/brand-logo";
+import { StorageImage } from "@/components/storage-image";
 
 
 export const Route = createFileRoute("/")({
