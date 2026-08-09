@@ -9,9 +9,20 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/cart")({
-  head: () => ({ meta: [{ title: "Your Cart — Subha Om Enterprises" }] }),
+  head: () => ({
+    meta: [
+      { title: "Your Cart — Subha Om Enterprises" },
+      {
+        name: "description",
+        content:
+          "Review your wholesale kirana order, adjust quantities and see VAT and totals before checking out with Subha Om Enterprises.",
+      },
+      { name: "robots", content: "noindex" },
+    ],
+  }),
   component: CartPage,
 });
+
 
 function CartPage() {
   const { items, setQty, remove, subtotal, clear } = useCart();
@@ -54,7 +65,7 @@ function CartPage() {
                   <div className="text-xs text-muted-foreground">{i.sku} · MOQ {i.min_order_qty}</div>
                   <div className="mt-2 flex items-center gap-2">
                     <div className="flex items-center rounded-lg border">
-                      <Button variant="ghost" size="icon" className="size-8" onClick={() => setQty(i.product_id, Math.max(i.min_order_qty, i.qty - 1))}>
+                      <Button variant="ghost" size="icon" className="size-8" aria-label={`Decrease quantity of ${i.name}`} onClick={() => setQty(i.product_id, Math.max(i.min_order_qty, i.qty - 1))}>
                         <Minus className="size-3" />
                       </Button>
                       <Input
@@ -62,12 +73,13 @@ function CartPage() {
                         value={i.qty}
                         onChange={(e) => setQty(i.product_id, Math.max(1, Math.min(i.stock, Number(e.target.value) || 1)))}
                         className="w-14 h-8 border-0 text-center"
+                        aria-label={`Quantity of ${i.name}`}
                       />
-                      <Button variant="ghost" size="icon" className="size-8" onClick={() => setQty(i.product_id, Math.min(i.stock, i.qty + 1))}>
+                      <Button variant="ghost" size="icon" className="size-8" aria-label={`Increase quantity of ${i.name}`} onClick={() => setQty(i.product_id, Math.min(i.stock, i.qty + 1))}>
                         <Plus className="size-3" />
                       </Button>
                     </div>
-                    <Button variant="ghost" size="icon" onClick={() => remove(i.product_id)}>
+                    <Button variant="ghost" size="icon" aria-label={`Remove ${i.name} from cart`} onClick={() => remove(i.product_id)}>
                       <Trash2 className="size-4 text-destructive" />
                     </Button>
                   </div>

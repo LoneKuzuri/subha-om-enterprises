@@ -14,8 +14,26 @@ import { StorageImage } from "@/components/storage-image";
 
 
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Wholesale Kirana Supplier in Nepal | Subha Om Enterprises" },
+      {
+        name: "description",
+        content:
+          "Buy rice, oils, spices, snacks and household essentials at wholesale rates. Retailer-friendly MOQs, fast delivery and WhatsApp order confirmation.",
+      },
+      { property: "og:title", content: "Wholesale Kirana Supplier in Nepal | Subha Om Enterprises" },
+      {
+        property: "og:description",
+        content: "Wholesale rates for retailers across Nepal — order online, confirm on WhatsApp.",
+      },
+      { property: "og:url", content: "https://shubha-om-enterprises.lovable.app/" },
+    ],
+    links: [{ rel: "canonical", href: "https://shubha-om-enterprises.lovable.app/" }],
+  }),
   component: Home,
 });
+
 
 function Home() {
   const { t, pick, lang } = useI18n();
@@ -177,7 +195,7 @@ function Home() {
                 >
                   <StorageImage
                     src={g.image_url}
-                    alt={cap || "Gallery image"}
+                    alt={cap || "Subha Om Enterprises wholesale kirana shop photo"}
                     loading="lazy"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                   />
@@ -210,7 +228,7 @@ function Home() {
             <X className="size-5" />
           </button>
           <div className="max-w-5xl max-h-[90vh] flex flex-col items-center gap-3" onClick={(e) => e.stopPropagation()}>
-            <StorageImage src={lightbox.url} alt={lightbox.caption} className="max-h-[80vh] max-w-full object-contain rounded-lg" />
+            <StorageImage src={lightbox.url} alt={lightbox.caption || "Subha Om Enterprises wholesale kirana shop photo"} className="max-h-[80vh] max-w-full object-contain rounded-lg" />
             {lightbox.caption && <div className="text-white text-sm text-center">{lightbox.caption}</div>}
           </div>
         </div>

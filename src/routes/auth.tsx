@@ -194,7 +194,7 @@ function AuthPage() {
                     </div>
                     <div className="relative">
                       <Input id="si-pw" type={showPw ? "text" : "password"} required value={siPw} onChange={(e) => setSiPw(e.target.value)} />
-                      <button type="button" onClick={() => setShowPw((s) => !s)} className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground">
+                      <button type="button" aria-label={showPw ? "Hide password" : "Show password"} onClick={() => setShowPw((s) => !s)} className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground">
                         {showPw ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
                       </button>
                     </div>
@@ -218,23 +218,23 @@ function AuthPage() {
                 <form onSubmit={signUp} className="space-y-4 pt-4">
                   <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-1.5">
-                      <Label>Full name</Label>
-                      <Input required value={suName} onChange={(e) => setSuName(e.target.value)} />
+                      <Label htmlFor="su-name">Full name</Label>
+                      <Input id="su-name" required value={suName} onChange={(e) => setSuName(e.target.value)} />
                     </div>
                     <div className="space-y-1.5">
-                      <Label>Phone</Label>
-                      <Input required value={suPhone} onChange={(e) => setSuPhone(e.target.value)} />
+                      <Label htmlFor="su-phone">Phone</Label>
+                      <Input id="su-phone" required value={suPhone} onChange={(e) => setSuPhone(e.target.value)} />
                     </div>
                   </div>
                   <div className="space-y-1.5">
-                    <Label>Email</Label>
-                    <Input type="email" required value={suEmail} onChange={(e) => setSuEmail(e.target.value)} />
+                    <Label htmlFor="su-email">Email</Label>
+                    <Input id="su-email" type="email" required value={suEmail} onChange={(e) => setSuEmail(e.target.value)} />
                   </div>
                   <div className="space-y-1.5">
-                    <Label>Password</Label>
+                    <Label htmlFor="su-pw">Password</Label>
                     <div className="relative">
-                      <Input type={showPw ? "text" : "password"} required minLength={6} value={suPw} onChange={(e) => setSuPw(e.target.value)} />
-                      <button type="button" onClick={() => setShowPw((s) => !s)} className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground">
+                      <Input id="su-pw" type={showPw ? "text" : "password"} required minLength={6} value={suPw} onChange={(e) => setSuPw(e.target.value)} />
+                      <button type="button" aria-label={showPw ? "Hide password" : "Show password"} onClick={() => setShowPw((s) => !s)} className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground">
                         {showPw ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
                       </button>
                     </div>
@@ -249,10 +249,10 @@ function AuthPage() {
                 <TabsContent value="reset">
                   <form onSubmit={resetPw} className="space-y-4 pt-4">
                     <div className="space-y-1.5">
-                      <Label>New password</Label>
+                      <Label htmlFor="new-pw">New password</Label>
                       <div className="relative">
-                        <Input type={showPw ? "text" : "password"} required minLength={6} value={newPw} onChange={(e) => setNewPw(e.target.value)} />
-                        <button type="button" onClick={() => setShowPw((s) => !s)} className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground">
+                        <Input id="new-pw" type={showPw ? "text" : "password"} required minLength={6} value={newPw} onChange={(e) => setNewPw(e.target.value)} />
+                        <button type="button" aria-label={showPw ? "Hide password" : "Show password"} onClick={() => setShowPw((s) => !s)} className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground">
                           {showPw ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
                         </button>
                       </div>

@@ -18,8 +18,35 @@ export const Route = createFileRoute("/contact")({
       { name: "description", content: "Get in touch with Subha Om Enterprises for wholesale kirana orders, pricing and support across Nepal." },
       { property: "og:title", content: "Contact — Subha Om Enterprises" },
       { property: "og:description", content: "Reach us on WhatsApp, phone or email for wholesale kirana orders." },
+      { property: "og:url", content: "https://shubha-om-enterprises.lovable.app/contact" },
+    ],
+    links: [{ rel: "canonical", href: "https://shubha-om-enterprises.lovable.app/contact" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "LocalBusiness",
+          name: "Subha Om Enterprises",
+          description: "Wholesale kirana supplier serving retailers across Nepal.",
+          url: "https://shubha-om-enterprises.lovable.app/contact",
+          image: "https://shubha-om-enterprises.lovable.app/logo.png",
+          telephone: "+9779869457208",
+          address: { "@type": "PostalAddress", addressCountry: "NP" },
+          openingHoursSpecification: [
+            {
+              "@type": "OpeningHoursSpecification",
+              dayOfWeek: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+              opens: "08:00",
+              closes: "19:00",
+            },
+          ],
+          sameAs: ["https://www.facebook.com/profile.php?id=61579735013674"],
+        }),
+      },
     ],
   }),
+
   component: ContactPage,
 });
 
