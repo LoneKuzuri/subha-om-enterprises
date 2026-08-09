@@ -13,8 +13,68 @@ import { ArrowLeft, Minus, Plus, ShoppingCart, Package } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/products/$sku")({
+  loader: async ({ params }) => {
+    const { data } = await supabase
+      .from("products")
+      .select("sku,name,description,wholesale_price,image_url,unit,stock")
+      .eq("sku", params.sku)
+      .maybeSingle();
+    return { seo: data };
+  },
+  head: ({ params, loaderData }) => {
+    const p = loaderData?.seo;
+    const url = `https://shubha-om-enterprises.lovable.app/products/${params.sku}`;
+    const title = p ? `${p.name} — Wholesale Price | Subha Om Enterprises` : "Product — Subha Om Enterprises";
+    const description = p
+      ? `${p.name} at wholesale rates from Subha Om Enterprises. ${(p.description ?? "").slice(0, 100)} Order online and confirm on WhatsApp.`.replace(/\s+/g, " ").trim()
+      : "Wholesale kirana product from Subha Om Enterprises, Nepal.";
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description.slice(0, 158) },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description.slice(0, 158) },
+        { property: "og:type", content: "product" },
+        { property: "og:url", content: url },
+        ...(p?.image_url?.startsWith("https://")
+          ? [
+              { property: "og:image", content: p.image_url },
+              { name: "twitter:image", content: p.image_url },
+            ]
+          : []),
+      ],
+      links: [{ rel: "canonical", href: url }],
+      scripts: p
+        ? [
+            {
+              type: "application/ld+json",
+              children: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "Product",
+                name: p.name,
+                description: p.description ?? undefined,
+                image: p.image_url ?? undefined,
+                sku: p.sku,
+                brand: { "@type": "Brand", name: "Subha Om Enterprises" },
+                offers: {
+                  "@type": "Offer",
+                  price: Number(p.wholesale_price),
+                  priceCurrency: "NPR",
+                  url,
+                  availability:
+                    (p.stock ?? 0) > 0
+                      ? "https://schema.org/InStock"
+                      : "https://schema.org/OutOfStock",
+                },
+              }),
+            },
+          ]
+        : [],
+    };
+  },
   component: ProductDetail,
 });
+
 
 function ProductDetail() {
   const { sku } = Route.useParams();
