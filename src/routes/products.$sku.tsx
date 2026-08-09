@@ -188,16 +188,17 @@ function ProductDetail() {
 
               <div className="flex items-center gap-3 pt-2">
                 <div className="flex items-center rounded-lg border">
-                  <Button variant="ghost" size="icon" onClick={() => setQty((q) => Math.max(product.min_order_qty, q - 1))}>
+                  <Button variant="ghost" size="icon" aria-label="Decrease quantity" onClick={() => setQty((q) => Math.max(product.min_order_qty, q - 1))}>
                     <Minus className="size-4" />
                   </Button>
                   <Input
                     className="w-16 border-0 text-center"
+                    aria-label="Quantity"
                     type="number"
                     value={qty}
                     onChange={(e) => setQty(Math.max(1, Math.min(product.stock, Number(e.target.value) || 1)))}
                   />
-                  <Button variant="ghost" size="icon" onClick={() => setQty((q) => Math.min(product.stock, q + 1))}>
+                  <Button variant="ghost" size="icon" aria-label="Increase quantity" onClick={() => setQty((q) => Math.min(product.stock, q + 1))}>
                     <Plus className="size-4" />
                   </Button>
                 </div>

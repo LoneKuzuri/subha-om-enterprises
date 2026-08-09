@@ -195,7 +195,7 @@ function Home() {
                 >
                   <StorageImage
                     src={g.image_url}
-                    alt={cap || "Gallery image"}
+                    alt={cap || "Subha Om Enterprises wholesale kirana shop photo"}
                     loading="lazy"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                   />
@@ -228,7 +228,7 @@ function Home() {
             <X className="size-5" />
           </button>
           <div className="max-w-5xl max-h-[90vh] flex flex-col items-center gap-3" onClick={(e) => e.stopPropagation()}>
-            <StorageImage src={lightbox.url} alt={lightbox.caption} className="max-h-[80vh] max-w-full object-contain rounded-lg" />
+            <StorageImage src={lightbox.url} alt={lightbox.caption || "Subha Om Enterprises wholesale kirana shop photo"} className="max-h-[80vh] max-w-full object-contain rounded-lg" />
             {lightbox.caption && <div className="text-white text-sm text-center">{lightbox.caption}</div>}
           </div>
         </div>

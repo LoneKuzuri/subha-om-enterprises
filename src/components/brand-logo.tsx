@@ -15,7 +15,7 @@ export function BrandMark({ className }: { className?: string }) {
     >
       <img
         src={logo.url}
-        alt="Subha Om Enterprises logo"
+        alt="Subha Om Enterprises"
         className="size-full rounded-full object-cover"
       />
     </span>

@@ -130,7 +130,7 @@ export function SiteHeader() {
 
           <Sheet>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="md:hidden">
+              <Button variant="ghost" size="icon" className="md:hidden" aria-label={t("menu")}>
                 <Menu className="size-4" />
               </Button>
             </SheetTrigger>

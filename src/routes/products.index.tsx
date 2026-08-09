@@ -94,6 +94,7 @@ function ProductsPage() {
               onChange={(e) => setQ(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && updateSearch({ q: q || undefined })}
               placeholder="Search products..."
+              aria-label="Search products"
               className="pl-9"
             />
           </div>
@@ -101,7 +102,7 @@ function ProductsPage() {
             value={search.category ?? "__all"}
             onValueChange={(v) => updateSearch({ category: v === "__all" ? undefined : v })}
           >
-            <SelectTrigger><SelectValue placeholder="All categories" /></SelectTrigger>
+            <SelectTrigger aria-label="Filter by category"><SelectValue placeholder="All categories" /></SelectTrigger>
             <SelectContent>
               <SelectItem value="__all">All categories</SelectItem>
               {(categories ?? []).map((c) => (
@@ -113,7 +114,7 @@ function ProductsPage() {
             value={search.brand ?? "__all"}
             onValueChange={(v) => updateSearch({ brand: v === "__all" ? undefined : v })}
           >
-            <SelectTrigger><SelectValue placeholder="All brands" /></SelectTrigger>
+            <SelectTrigger aria-label="Filter by brand"><SelectValue placeholder="All brands" /></SelectTrigger>
             <SelectContent>
               <SelectItem value="__all">All brands</SelectItem>
               {(brands ?? []).map((b) => (
