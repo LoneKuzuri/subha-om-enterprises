@@ -14,8 +14,26 @@ import { StorageImage } from "@/components/storage-image";
 
 
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Wholesale Kirana Supplier in Nepal | Subha Om Enterprises" },
+      {
+        name: "description",
+        content:
+          "Buy rice, oils, spices, snacks and household essentials at wholesale rates. Retailer-friendly MOQs, fast delivery and WhatsApp order confirmation.",
+      },
+      { property: "og:title", content: "Wholesale Kirana Supplier in Nepal | Subha Om Enterprises" },
+      {
+        property: "og:description",
+        content: "Wholesale rates for retailers across Nepal — order online, confirm on WhatsApp.",
+      },
+      { property: "og:url", content: "https://shubha-om-enterprises.lovable.app/" },
+    ],
+    links: [{ rel: "canonical", href: "https://shubha-om-enterprises.lovable.app/" }],
+  }),
   component: Home,
 });
+
 
 function Home() {
   const { t, pick, lang } = useI18n();

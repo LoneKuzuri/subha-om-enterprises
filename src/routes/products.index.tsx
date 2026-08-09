@@ -22,8 +22,16 @@ export const Route = createFileRoute("/products/")({
     meta: [
       { title: "Wholesale Products — Subha Om Enterprises" },
       { name: "description", content: "Browse our full wholesale kirana catalog: rice, oils, spices, snacks, cleaning supplies and more." },
+      { property: "og:title", content: "Wholesale Kirana Catalog — Subha Om Enterprises" },
+      {
+        property: "og:description",
+        content: "Search hundreds of wholesale kirana items by category and brand, with live stock and MOQ.",
+      },
+      { property: "og:url", content: "https://shubha-om-enterprises.lovable.app/products" },
     ],
+    links: [{ rel: "canonical", href: "https://shubha-om-enterprises.lovable.app/products" }],
   }),
+
   component: ProductsPage,
 });
 

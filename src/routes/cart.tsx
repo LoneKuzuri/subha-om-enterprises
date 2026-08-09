@@ -9,9 +9,20 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/cart")({
-  head: () => ({ meta: [{ title: "Your Cart — Subha Om Enterprises" }] }),
+  head: () => ({
+    meta: [
+      { title: "Your Cart — Subha Om Enterprises" },
+      {
+        name: "description",
+        content:
+          "Review your wholesale kirana order, adjust quantities and see VAT and totals before checking out with Subha Om Enterprises.",
+      },
+      { name: "robots", content: "noindex" },
+    ],
+  }),
   component: CartPage,
 });
+
 
 function CartPage() {
   const { items, setQty, remove, subtotal, clear } = useCart();
