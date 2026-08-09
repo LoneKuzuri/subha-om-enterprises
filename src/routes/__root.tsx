@@ -83,13 +83,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Wholesale kirana ordering platform by Subha Om Enterprises. Browse rice, oils, spices, snacks and household essentials at wholesale prices. Order online, confirm on WhatsApp.",
+          "Wholesale kirana supplier in Nepal. Order rice, oils, spices and household essentials online and confirm on WhatsApp.",
       },
-      { property: "og:title", content: "Subha Om Enterprises — Wholesale Kirana" },
-      {
-        property: "og:description",
-        content: "B2B wholesale kirana ordering for retailers across Nepal.",
-      },
+      { property: "og:site_name", content: "Subha Om Enterprises" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -98,8 +94,30 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
       { rel: "apple-touch-icon", href: "/logo.png" },
     ],
-
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              name: "Subha Om Enterprises",
+              url: "https://shubha-om-enterprises.lovable.app",
+              logo: "https://shubha-om-enterprises.lovable.app/logo.png",
+              sameAs: ["https://www.facebook.com/profile.php?id=61579735013674"],
+            },
+            {
+              "@type": "WebSite",
+              name: "Subha Om Enterprises",
+              url: "https://shubha-om-enterprises.lovable.app",
+            },
+          ],
+        }),
+      },
+    ],
   }),
+
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
