@@ -48,14 +48,14 @@ export function ProductCard({ p }: { p: Product }) {
   }
 
   return (
-    <div className="group rounded-2xl border bg-card overflow-hidden hover:shadow-lg hover:border-primary/30 transition-all flex flex-col">
-      <Link to="/products/$sku" params={{ sku: p.sku }} className="block relative aspect-square bg-muted/40 overflow-hidden">
+    <div className="group card-editorial overflow-hidden flex flex-col">
+      <Link to="/products/$sku" params={{ sku: p.sku }} className="block relative aspect-square bg-background overflow-hidden">
         {p.image_url ? (
           <img
             src={p.image_url}
             alt={displayName}
             loading="lazy"
-            className="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform"
+            className="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform"
           />
         ) : (
           <div className="w-full h-full grid place-items-center text-muted-foreground">
@@ -63,30 +63,30 @@ export function ProductCard({ p }: { p: Product }) {
           </div>
         )}
         {p.featured && (
-          <Badge className="absolute top-2 left-2 bg-accent text-accent-foreground">{t("featured")}</Badge>
+          <Badge className="absolute top-0 left-0 rounded-none bg-accent text-accent-foreground text-[10px] tracking-[0.15em] uppercase">{t("featured")}</Badge>
         )}
         {outOfStock && (
-          <Badge variant="destructive" className="absolute top-2 right-2">{t("outOfStock")}</Badge>
+          <Badge variant="destructive" className="absolute top-0 right-0 rounded-none text-[10px] tracking-[0.15em] uppercase">{t("outOfStock")}</Badge>
         )}
       </Link>
-      <div className="p-4 flex-1 flex flex-col gap-2">
-        <div className="text-[10px] uppercase tracking-wider text-muted-foreground truncate">
+      <div className="border-t p-4 flex-1 flex flex-col gap-2">
+        <div className="eyebrow truncate">
           {p.brand?.name ?? "—"} · {displayCategory ?? ""}
         </div>
-        <Link to="/products/$sku" params={{ sku: p.sku }} className="font-medium leading-snug line-clamp-2 hover:text-primary">
+        <Link to="/products/$sku" params={{ sku: p.sku }} className="font-display font-bold text-sm leading-snug line-clamp-2 hover:text-primary dark:hover:text-accent">
           {displayName}
         </Link>
         <div className="text-xs text-muted-foreground">
           {p.package_size ?? p.unit} · MOQ {p.min_order_qty}
         </div>
-        <div className="mt-auto flex items-center justify-between pt-2">
-          <div>
-            <div className="text-lg font-bold text-foreground leading-tight">
+        <div className="mt-auto flex items-end justify-between gap-2 pt-3 border-t border-dashed">
+          <div className="min-w-0">
+            <div className="text-lg font-bold leading-tight tabular-nums">
               {nprLabel(p.wholesale_price)}
             </div>
             <div className="text-[10px] text-muted-foreground">per {p.unit}</div>
           </div>
-          <Button size="sm" onClick={handleAdd} disabled={outOfStock}>
+          <Button size="sm" className="rounded-none shrink-0" onClick={handleAdd} disabled={outOfStock}>
             <ShoppingCart className="size-4 mr-1" /> {t("addToCart")}
           </Button>
         </div>
@@ -94,3 +94,4 @@ export function ProductCard({ p }: { p: Product }) {
     </div>
   );
 }
+

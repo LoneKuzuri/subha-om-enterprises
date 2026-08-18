@@ -82,42 +82,43 @@ function Home() {
           className="pointer-events-none absolute -right-24 -top-24 size-[420px] rounded-full opacity-[0.07] blur-2xl rule-gold"
           aria-hidden
         />
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-16 sm:py-24 grid lg:grid-cols-2 gap-10 items-center">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-16 sm:py-24 grid lg:grid-cols-[1.05fr_1fr] gap-12 lg:gap-16 items-center">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-white/5 px-3 py-1 text-xs text-accent">
-              <span className="size-1.5 rounded-full bg-accent" /> {t("heroBadge")}
+            <div className="inline-flex items-center gap-2 eyebrow">
+              <span className="h-px w-8 rule-gold" /> {t("heroBadge")}
             </div>
-            <h1 className="mt-5 font-display text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.05]">
+            <h1 className="mt-6 font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-bold leading-[1.1]">
               {t("heroTitle1")}<br />
               <span className="text-gold">{t("heroTitle2")}</span>
             </h1>
-            <div className="mt-6 h-px w-24 rule-gold" />
-            <p className="mt-5 text-lg opacity-75 max-w-lg">{t("heroSubtitle")}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-7 h-px w-full max-w-sm rule-gold opacity-70" />
+            <p className="mt-6 text-base sm:text-lg opacity-75 max-w-lg leading-relaxed">{t("heroSubtitle")}</p>
+            <div className="mt-9 flex flex-wrap gap-3">
               <Link to="/products">
-                <Button size="lg" className="gap-2 bg-accent text-accent-foreground hover:bg-accent/90">
+                <Button size="lg" className="rounded-none gap-2 bg-accent text-accent-foreground hover:bg-accent/90">
                   {t("browseProducts")} <ArrowRight className="size-4" />
                 </Button>
               </Link>
               <Link to="/auth">
-                <Button size="lg" variant="outline" className="border-accent/40 bg-transparent text-accent hover:bg-accent hover:text-accent-foreground">
+                <Button size="lg" variant="outline" className="rounded-none border-accent/40 bg-transparent text-accent hover:bg-accent hover:text-accent-foreground">
                   {t("openAccount")}
                 </Button>
               </Link>
             </div>
           </div>
           <div className="relative hidden lg:block">
-            <div className="aspect-[4/3] rounded-3xl overflow-hidden border border-accent/25 shadow-royal bg-muted">
+            <div className="aspect-[4/3] overflow-hidden border border-accent/25 shadow-royal bg-muted">
               <img
                 src={shopFront.url}
                 alt="Subha Om Enterprises storefront"
                 className="w-full h-full object-cover"
               />
             </div>
+            <div className="pointer-events-none absolute inset-0 -m-3 border border-accent/20" aria-hidden />
             <BrandMark className="absolute -top-8 -right-6 size-24 shadow-royal" />
-            <div className="absolute -bottom-6 -left-6 bg-card text-card-foreground border rounded-2xl p-4 shadow-lg w-56">
-              <div className="text-xs text-muted-foreground">{t("fastest")}</div>
-              <div className="mt-1 font-semibold flex items-center gap-2">
+            <div className="absolute -bottom-6 -left-6 bg-card text-card-foreground border border-accent/30 p-4 shadow-royal w-56">
+              <div className="eyebrow">{t("fastest")}</div>
+              <div className="mt-2 font-semibold flex items-center gap-2 text-sm">
                 <MessageCircle className="size-4 text-success" /> {t("waTap")}
               </div>
             </div>
@@ -126,34 +127,40 @@ function Home() {
         <div className="h-px w-full rule-gold" />
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 py-12 grid sm:grid-cols-3 gap-4">
-        {[
-          { icon: Package, title: t("feat1Title"), desc: t("feat1Desc") },
-          { icon: Truck, title: t("feat2Title"), desc: t("feat2Desc") },
-          { icon: ShieldCheck, title: t("feat3Title"), desc: t("feat3Desc") },
-        ].map((f) => (
-          <div key={f.title} className="rounded-2xl border bg-card p-5 flex gap-3 transition hover:border-accent/60 hover:shadow-royal">
-            <div className="grid size-10 place-items-center rounded-xl bg-primary text-accent shrink-0">
-              <f.icon className="size-5" />
+      <section className="border-b bg-card">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 grid sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border">
+          {[
+            { icon: Package, title: t("feat1Title"), desc: t("feat1Desc") },
+            { icon: Truck, title: t("feat2Title"), desc: t("feat2Desc") },
+            { icon: ShieldCheck, title: t("feat3Title"), desc: t("feat3Desc") },
+          ].map((f, i) => (
+            <div key={f.title} className="flex gap-4 py-7 sm:px-6 first:sm:pl-0 last:sm:pr-0">
+              <div className="grid size-10 shrink-0 place-items-center border border-accent/40 text-accent">
+                <f.icon className="size-5" />
+              </div>
+              <div className="min-w-0">
+                <div className="eyebrow">0{i + 1}</div>
+                <div className="mt-1 font-display font-bold">{f.title}</div>
+                <div className="text-sm text-muted-foreground mt-1">{f.desc}</div>
+              </div>
             </div>
-            <div>
-              <div className="font-semibold">{f.title}</div>
-              <div className="text-sm text-muted-foreground">{f.desc}</div>
-            </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </section>
 
 
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 py-8">
-        <h2 className="font-display text-3xl font-bold mb-4">{t("shopByCategory")}</h2>
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 py-14">
+        <div className="flex items-end gap-6">
+          <h2 className="font-display text-2xl sm:text-3xl font-bold shrink-0">{t("shopByCategory")}</h2>
+          <div className="h-px flex-1 rule-gold opacity-50 mb-2" />
+        </div>
+        <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-px bg-border border">
           {(categories ?? []).map((c: { id: string; name: string; name_ne?: string | null; slug: string }) => (
             <Link
               key={c.id}
               to="/products"
               search={{ category: c.slug }}
-              className="rounded-xl border bg-card p-4 text-center hover:border-primary hover:bg-primary/5 transition"
+              className="bg-card p-5 text-center transition hover:bg-primary hover:text-primary-foreground"
             >
               <div className="text-sm font-medium">{pick(c.name, c.name_ne)}</div>
             </Link>
@@ -161,27 +168,31 @@ function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 py-8">
-        <div className="flex items-end justify-between mb-4">
-          <h2 className="font-display text-3xl font-bold">{t("featuredDeals")}</h2>
-          <Link to="/products" className="text-sm text-primary hover:underline">
-            {t("viewAll")} →
-          </Link>
-        </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-          {isLoading
-            ? Array.from({ length: 8 }).map((_, i) => (
-                <Skeleton key={i} className="aspect-[3/4] rounded-2xl" />
-              ))
-            : (featured ?? []).map((p) => <ProductCard key={p.id} p={p} />)}
+      <section className="surface-paper border-y">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-14">
+          <div className="flex items-end justify-between gap-6 mb-6">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold">{t("featuredDeals")}</h2>
+            <Link to="/products" className="eyebrow hover:opacity-70 whitespace-nowrap">
+              {t("viewAll")} →
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+            {isLoading
+              ? Array.from({ length: 8 }).map((_, i) => (
+                  <Skeleton key={i} className="aspect-[3/4]" />
+                ))
+              : (featured ?? []).map((p) => <ProductCard key={p.id} p={p} />)}
+          </div>
         </div>
       </section>
 
+
       {(gallery ?? []).length > 0 && (
-        <section className="mx-auto max-w-7xl px-4 sm:px-6 py-10">
-          <div className="mb-4">
-            <h2 className="font-display text-3xl font-bold">{t("gallery")}</h2>
-            <p className="text-sm text-muted-foreground">{t("gallerySubtitle")}</p>
+        <section className="mx-auto max-w-7xl px-4 sm:px-6 py-14">
+          <div className="mb-6">
+            <div className="eyebrow">{t("gallerySubtitle")}</div>
+            <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold">{t("gallery")}</h2>
+            <div className="mt-4 h-px w-full rule-gold opacity-50" />
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
             {gallery!.map((g) => {
@@ -191,8 +202,9 @@ function Home() {
                   key={g.id}
                   type="button"
                   onClick={() => setLightbox({ url: g.image_url, caption: cap })}
-                  className="group relative aspect-square overflow-hidden rounded-xl border bg-muted"
+                  className="group relative aspect-square overflow-hidden border bg-muted"
                 >
+
                   <StorageImage
                     src={g.image_url}
                     alt={cap || "Subha Om Enterprises wholesale kirana shop photo"}
