@@ -188,10 +188,11 @@ function Home() {
 
 
       {(gallery ?? []).length > 0 && (
-        <section className="mx-auto max-w-7xl px-4 sm:px-6 py-10">
-          <div className="mb-4">
-            <h2 className="font-display text-3xl font-bold">{t("gallery")}</h2>
-            <p className="text-sm text-muted-foreground">{t("gallerySubtitle")}</p>
+        <section className="mx-auto max-w-7xl px-4 sm:px-6 py-14">
+          <div className="mb-6">
+            <div className="eyebrow">{t("gallerySubtitle")}</div>
+            <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold">{t("gallery")}</h2>
+            <div className="mt-4 h-px w-full rule-gold opacity-50" />
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
             {gallery!.map((g) => {
@@ -201,8 +202,9 @@ function Home() {
                   key={g.id}
                   type="button"
                   onClick={() => setLightbox({ url: g.image_url, caption: cap })}
-                  className="group relative aspect-square overflow-hidden rounded-xl border bg-muted"
+                  className="group relative aspect-square overflow-hidden border bg-muted"
                 >
+
                   <StorageImage
                     src={g.image_url}
                     alt={cap || "Subha Om Enterprises wholesale kirana shop photo"}

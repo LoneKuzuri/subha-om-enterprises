@@ -30,8 +30,9 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-background/85 backdrop-blur">
+    <header className="sticky top-0 z-40 w-full border-b border-border/70 bg-background/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6">
+
         <Link to="/" className="shrink-0">
           <BrandLockup
             subtitle={lang === "ne" ? "थोक किराना" : "Wholesale Kirana"}
@@ -49,7 +50,7 @@ export function SiteHeader() {
             <Link
               key={l.to}
               to={l.to}
-              className="relative px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary dark:hover:text-accent"
+              className="relative px-3 py-2 text-[13px] font-semibold uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-primary dark:hover:text-accent"
               activeProps={{ className: "text-primary dark:text-accent after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:rounded-full after:rule-gold" }}
               activeOptions={l.exact ? { exact: true } : undefined}
             >
